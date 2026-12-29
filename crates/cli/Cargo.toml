@@ -1,0 +1,21 @@
+[package]
+name = "foxcenter-cli"
+description = "FoxCenter on the command line"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "foxcenter"
+path = "src/main.rs"
+
+[dependencies]
+foxcenter-core.workspace = true
+
+[dev-dependencies]
+foxcenter-core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

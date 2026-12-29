@@ -1,0 +1,36 @@
+{
+  "id": "zoxide",
+  "ad": "zoxide",
+  "aciklama": "Sık girilen klasörleri öğrenir, kısa adla oraya geçer",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "kabuk",
+    "gezinme"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ajeetdsouza/zoxide"
+  },
+  "kurulum": {
+    "apt": "zoxide",
+    "cargo": "zoxide",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "zoxide",
+    "cargo": "zoxide"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.11.0"
+  }
+}

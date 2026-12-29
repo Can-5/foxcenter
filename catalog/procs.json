@@ -1,0 +1,36 @@
+{
+  "id": "procs",
+  "ad": "procs",
+  "aciklama": "Çalışan süreçleri renkli ve aranabilir listeler",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "sistem",
+    "süreç"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "dalance/procs"
+  },
+  "kurulum": {
+    "apt": "procs",
+    "cargo": "procs",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "procs",
+    "cargo": "procs"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.14.12"
+  }
+}

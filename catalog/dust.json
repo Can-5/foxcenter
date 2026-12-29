@@ -1,0 +1,36 @@
+{
+  "id": "dust",
+  "ad": "dust",
+  "aciklama": "Diskte en çok yer kaplayan klasörleri gösterir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "disk",
+    "cli"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "bootandy/dust"
+  },
+  "kurulum": {
+    "apt": "du-dust",
+    "cargo": "du-dust",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "dust",
+    "cargo": "dust"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "1.2.8"
+  }
+}

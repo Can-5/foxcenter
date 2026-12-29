@@ -1,0 +1,22 @@
+[package]
+name = "foxcenter-core"
+description = "Catalog, install plans and undo records of FoxCenter, shared by the CLI and the coming GUI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+# A pretend computer for tests: nothing it runs reaches the real one.
+testing = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+foxcenter-core = { path = ".", features = ["testing"] }
+
+[lints]
+workspace = true

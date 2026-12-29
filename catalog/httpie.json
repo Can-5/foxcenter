@@ -1,0 +1,33 @@
+{
+  "id": "httpie",
+  "ad": "httpie",
+  "aciklama": "API denemek için okunaklı HTTP istemcisi",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "web",
+    "api"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "httpie/cli"
+  },
+  "kurulum": {
+    "apt": "httpie",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "http"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "BSD-3-Clause",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

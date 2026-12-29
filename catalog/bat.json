@@ -1,0 +1,36 @@
+{
+  "id": "bat",
+  "ad": "bat",
+  "aciklama": "Dosyaları renkli ve satır numaralı gösterir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "dosya",
+    "görüntüleme"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "sharkdp/bat"
+  },
+  "kurulum": {
+    "apt": "bat",
+    "cargo": "bat",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "batcat",
+    "cargo": "bat"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT OR Apache-2.0",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.27.0"
+  }
+}

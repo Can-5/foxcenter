@@ -1,0 +1,33 @@
+{
+  "id": "tmux",
+  "ad": "tmux",
+  "aciklama": "Tek terminalde birden çok oturum ve bölme açar",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "terminal",
+    "oturum"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "tmux/tmux"
+  },
+  "kurulum": {
+    "apt": "tmux",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "tmux"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "ISC",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

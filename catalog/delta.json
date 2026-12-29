@@ -1,0 +1,36 @@
+{
+  "id": "delta",
+  "ad": "delta",
+  "aciklama": "Git farklarını sözdizimi renkleriyle gösterir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "git",
+    "görüntüleme"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "dandavison/delta"
+  },
+  "kurulum": {
+    "apt": "git-delta",
+    "cargo": "git-delta",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "delta",
+    "cargo": "delta"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.26.1"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "gh",
+  "ad": "gh",
+  "aciklama": "GitHub işlerini terminalden yürütür",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "git",
+    "github"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "cli/cli"
+  },
+  "kurulum": {
+    "apt": "gh",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "gh"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

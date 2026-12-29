@@ -1,0 +1,33 @@
+{
+  "id": "fzf",
+  "ad": "fzf",
+  "aciklama": "Her listede yazarken bulanık arama yapar",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "arama",
+    "kabuk"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "junegunn/fzf"
+  },
+  "kurulum": {
+    "apt": "fzf",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "fzf"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

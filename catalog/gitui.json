@@ -1,0 +1,35 @@
+{
+  "id": "gitui",
+  "ad": "gitui",
+  "aciklama": "Terminalde hızlı git arayüzü",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "git",
+    "arayüz"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "gitui-org/gitui"
+  },
+  "kurulum": {
+    "apt": null,
+    "cargo": "gitui",
+    "flatpak": null
+  },
+  "komutlar": {
+    "cargo": "gitui"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.28.1"
+  }
+}

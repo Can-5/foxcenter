@@ -1,0 +1,33 @@
+{
+  "id": "black",
+  "ad": "black",
+  "aciklama": "Python kodunu tek bir biçime sokar",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "python",
+    "biçimlendirme"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "psf/black"
+  },
+  "kurulum": {
+    "apt": "black",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "black"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

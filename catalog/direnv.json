@@ -1,0 +1,33 @@
+{
+  "id": "direnv",
+  "ad": "direnv",
+  "aciklama": "Klasöre girince ortam değişkenlerini yükler",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "kabuk",
+    "ortam"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "direnv/direnv"
+  },
+  "kurulum": {
+    "apt": "direnv",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "direnv"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

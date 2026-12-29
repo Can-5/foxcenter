@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoxCenter: Linux için onay isteyen uygulama mağazası</title>
+<meta name="description" content="Geliştirici araçlarını yazıldıkları dile göre bulun. FoxCenter komutu önce gösterir, onayınızla apt veya cargo ile kurar, isterseniz geri alır.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#dfeaf2">
+<meta property="og:title" content="FoxCenter">
+<meta property="og:description" content="Önce komutu görün, sonra kurun. Linux için dile göre süzülen araç mağazası.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://can-5.github.io/foxcenter/">
+<meta property="og:image" content="https://can-5.github.io/foxcenter/onizleme.png">
+<link rel="canonical" href="https://can-5.github.io/foxcenter/">
+<link rel="icon" href="tilki.svg" type="image/svg+xml">
+<link rel="preload" href="yazi/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust sar">
+  <a class="marka" href="./"><img src="tilki.svg" alt="" width="36" height="36">FoxCenter</a>
+  <nav aria-label="Sayfa">
+    <a href="#guvenlik">Güvenlik</a>
+    <a href="#indir">İndir</a>
+    <a href="https://github.com/Can-5/foxcenter">GitHub</a>
+  </nav>
+</header>
+
+<main id="icerik">
+  <section class="giris sar">
+    <h1>Önce komutu görün, sonra kurun.</h1>
+    <div class="giris-metin">
+      <p>FoxCenter, Linux için bir araç mağazası. Araçları yazıldıkları dile göre süzer, apt veya cargo ile kurar ve kurduğunu geri alır.</p>
+      <p><a class="dugme" href="#indir">FoxCenter’ı indir</a></p>
+    </div>
+  </section>
+
+  <section class="magaza sar" aria-labelledby="magaza-baslik">
+    <h2 id="magaza-baslik" class="gizli">Mağazayı deneyin</h2>
+    <noscript><p class="betiksiz">Bu bölüm JavaScript ister. Tüm liste <a href="https://github.com/Can-5/foxcenter/tree/main/catalog">katalog klasöründe</a>.</p></noscript>
+    <div class="raf">
+      <div class="diller" id="diller" role="group" aria-label="Birincil dile göre süz"></div>
+      <p class="sayi" id="sayi" aria-live="polite"></p>
+      <ul class="ogeler" id="ogeler"></ul>
+    </div>
+    <div class="plan">
+      <img class="tilki" src="tilki.svg" alt="" width="148" height="148">
+      <div class="uc" id="uc" tabindex="-1" aria-live="polite"></div>
+      <div class="yanit" id="yanit"></div>
+      <p class="uyari">Bu bir gösterim. Bilgisayarınızda hiçbir şey çalışmaz.</p>
+    </div>
+  </section>
+
+  <section class="guvenlik" id="guvenlik">
+    <div class="sar iki">
+      <div>
+        <h2>Bir mağaza, bilgisayarınızda komut çalıştırır. Bu yüzden her adımı siz onaylarsınız.</h2>
+        <p>FoxCenter internetten indirilen bir betiği çalıştırmaz. Yalnızca dağıtımınızın apt deposunu veya sürümü sabitlenmiş cargo paketlerini kullanır.</p>
+      </div>
+      <ol class="adimlar">
+        <li><strong>Planı gösterir.</strong> Çalışacak komut, paketin kaynağı ve birlikte gelecek paketler yazılır.</li>
+        <li><strong>Onayınızı bekler.</strong> “e” veya “evet” dışındaki her yanıt hayır sayılır.</li>
+        <li><strong>sudo için ayrıca sorar.</strong> FoxCenter root olarak kurulum yapmaz; yetki yalnızca o komuta verilir.</li>
+        <li><strong>Kurduğunu not eder.</strong> Geri alma, yalnızca FoxCenter’ın kurduğu pakete dokunur.</li>
+      </ol>
+    </div>
+    <div class="sar">
+      <p class="sinir"><strong>Bilmeniz gereken bir sınır:</strong> cargo, paketi bilgisayarınızda derler. Derleme sırasında o paketin ve bağımlılıklarının kodu sizin yetkinizle çalışır. FoxCenter bunu onaydan önce yazar.</p>
+    </div>
+  </section>
+
+  <section class="deneme sar iki">
+    <div>
+      <h2>Denemek hiçbir şeyi değiştirmez</h2>
+      <p><code>--dry-run</code> her komutla çalışır. FoxCenter ne yapacağını yazar, paket kurmaz ve dosya bırakmaz.</p>
+      <p>Telemetri yoktur. Liste programın içinde gelir; ağa yalnızca siz bir kurulumu onaylayınca çıkılır.</p>
+    </div>
+    <dl class="komutlar">
+      <div><dt>foxcenter</dt><dd>Menüyü açar</dd></div>
+      <div><dt>foxcenter mağaza --dil rust,go</dt><dd>Birincil dile göre listeler</dd></div>
+      <div><dt>foxcenter kur ripgrep --dry-run</dt><dd>Kurulumu yalnızca gösterir</dd></div>
+      <div><dt>foxcenter kur ripgrep</dt><dd>Onayınızla kurar</dd></div>
+      <div><dt>foxcenter geri-al ripgrep</dt><dd>Kurduğunu kaldırır</dd></div>
+    </dl>
+  </section>
+
+  <section class="indir" id="indir">
+    <div class="sar">
+      <h2>FoxCenter 0.1.0 sürümünü indirin</h2>
+      <p>64 bit Intel ve AMD işlemciler içindir. Ek kitaplık gerekmez.</p>
+      <div class="paketler">
+        <article>
+          <h3>Debian ve Ubuntu</h3>
+          <p>apt ve cargo ile kurulum yapar. Debian 12 ve 13, Ubuntu 24.04 ve 26.04 üzerinde denendi.</p>
+          <a class="dugme" href="https://github.com/Can-5/foxcenter/releases/download/v0.1.0/foxcenter_0.1.0_amd64.deb">DEB paketini indir</a>
+          <div class="kopya"><code>sudo apt install ./foxcenter_0.1.0_amd64.deb</code></div>
+        </article>
+        <article>
+          <h3>Fedora</h3>
+          <p>Bu sürümde yalnızca cargo ile kurulan Rust araçları çalışır. dnf desteği henüz yok.</p>
+          <a class="dugme" href="https://github.com/Can-5/foxcenter/releases/download/v0.1.0/foxcenter-0.1.0-1.x86_64.rpm">RPM paketini indir</a>
+          <div class="kopya"><code>sudo dnf install ./foxcenter-0.1.0-1.x86_64.rpm</code></div>
+        </article>
+      </div>
+      <p>Paketler imzalı değildir. İndirdiğiniz dosyayı <a href="https://github.com/Can-5/foxcenter/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a> ile karşılaştırabilirsiniz. Kurulumsuz sürüm için <a href="https://github.com/Can-5/foxcenter/releases/download/v0.1.0/foxcenter-0.1.0-linux-x86_64.tar.gz">tar.gz arşivi</a> var.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="alt sar">
+  <p>FoxCenter özgür yazılımdır, GPL-3.0-or-later lisansıyla dağıtılır.</p>
+  <p><a href="https://github.com/Can-5/foxcenter">Kaynak kodu</a> <a href="https://github.com/Can-5/foxcenter/issues">Hata bildir</a></p>
+</footer>
+<script src="katalog.js"></script>
+<script src="magaza.js"></script>
+</body>
+</html>

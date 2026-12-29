@@ -1,0 +1,36 @@
+{
+  "id": "hyperfine",
+  "ad": "hyperfine",
+  "aciklama": "Komutların çalışma süresini ölçer ve karşılaştırır",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "ölçüm",
+    "cli"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "sharkdp/hyperfine"
+  },
+  "kurulum": {
+    "apt": "hyperfine",
+    "cargo": "hyperfine",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "hyperfine",
+    "cargo": "hyperfine"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT OR Apache-2.0",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2.0.0"
+  }
+}

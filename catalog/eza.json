@@ -1,0 +1,36 @@
+{
+  "id": "eza",
+  "ad": "eza",
+  "aciklama": "Klasör içeriğini renk ve git durumuyla listeler",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "dosya",
+    "listeleme"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "eza-community/eza"
+  },
+  "kurulum": {
+    "apt": "eza",
+    "cargo": "eza",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "eza",
+    "cargo": "eza"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "EUPL-1.2",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.23.5"
+  }
+}

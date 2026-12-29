@@ -1,0 +1,33 @@
+{
+  "id": "shellcheck",
+  "ad": "shellcheck",
+  "aciklama": "Kabuk betiklerindeki hataları bulur",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "kabuk",
+    "denetim"
+  ],
+  "dil": "Haskell",
+  "kaynak": {
+    "tur": "github",
+    "repo": "koalaman/shellcheck"
+  },
+  "kurulum": {
+    "apt": "shellcheck",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "shellcheck"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

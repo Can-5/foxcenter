@@ -1,0 +1,36 @@
+{
+  "id": "fd",
+  "ad": "fd",
+  "aciklama": "Dosya bulur, find komutunun daha kolay hali",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "arama",
+    "dosya"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "sharkdp/fd"
+  },
+  "kurulum": {
+    "apt": "fd-find",
+    "cargo": "fd-find",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "fdfind",
+    "cargo": "fd"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT OR Apache-2.0",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "10.5.2"
+  }
+}

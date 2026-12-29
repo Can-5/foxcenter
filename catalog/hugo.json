@@ -1,0 +1,33 @@
+{
+  "id": "hugo",
+  "ad": "hugo",
+  "aciklama": "Markdown dosyalarından hızlı statik site üretir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "web",
+    "site"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "gohugoio/hugo"
+  },
+  "kurulum": {
+    "apt": "hugo",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "hugo"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

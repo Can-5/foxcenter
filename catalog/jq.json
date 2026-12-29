@@ -1,0 +1,33 @@
+{
+  "id": "jq",
+  "ad": "jq",
+  "aciklama": "JSON verisini süzer ve dönüştürür",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "json",
+    "cli"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "jqlang/jq"
+  },
+  "kurulum": {
+    "apt": "jq",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "jq"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

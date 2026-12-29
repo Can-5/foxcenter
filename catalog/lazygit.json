@@ -1,0 +1,33 @@
+{
+  "id": "lazygit",
+  "ad": "lazygit",
+  "aciklama": "Terminalde tuşlarla kullanılan git arayüzü",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "git",
+    "arayüz"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "jesseduffield/lazygit"
+  },
+  "kurulum": {
+    "apt": "lazygit",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "lazygit"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

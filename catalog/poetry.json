@@ -1,0 +1,33 @@
+{
+  "id": "poetry",
+  "ad": "poetry",
+  "aciklama": "Python projesinin bağımlılıklarını yönetir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "python",
+    "paket"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "python-poetry/poetry"
+  },
+  "kurulum": {
+    "apt": "python3-poetry",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "poetry"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "difftastic",
+  "ad": "difftastic",
+  "aciklama": "Kod farklarını satıra göre değil, sözdizimine göre gösterir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "kod",
+    "git"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "Wilfred/difftastic"
+  },
+  "kurulum": {
+    "apt": null,
+    "cargo": "difftastic",
+    "flatpak": null
+  },
+  "komutlar": {
+    "cargo": "difft"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.72.0"
+  }
+}

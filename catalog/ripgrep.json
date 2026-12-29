@@ -1,0 +1,36 @@
+{
+  "id": "ripgrep",
+  "ad": "ripgrep",
+  "aciklama": "Klasörlerde hızlı metin araması yapar, .gitignore kurallarına uyar",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "arama",
+    "cli"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "BurntSushi/ripgrep"
+  },
+  "kurulum": {
+    "apt": "ripgrep",
+    "cargo": "ripgrep",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "rg",
+    "cargo": "rg"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Unlicense OR MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "16.0.0"
+  }
+}

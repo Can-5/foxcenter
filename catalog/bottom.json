@@ -1,0 +1,36 @@
+{
+  "id": "bottom",
+  "ad": "bottom",
+  "aciklama": "İşlemci, bellek ve ağ kullanımını grafikle izler",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "sistem",
+    "izleme"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ClementTsang/bottom"
+  },
+  "kurulum": {
+    "apt": "btm",
+    "cargo": "bottom",
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "btm",
+    "cargo": "btm"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.16.1"
+  }
+}

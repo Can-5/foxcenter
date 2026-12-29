@@ -1,0 +1,33 @@
+{
+  "id": "shfmt",
+  "ad": "shfmt",
+  "aciklama": "Kabuk betiklerini düzenli biçime sokar",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "kabuk",
+    "biçimlendirme"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "mvdan/sh"
+  },
+  "kurulum": {
+    "apt": "shfmt",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "shfmt"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "BSD-3-Clause",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "pipx",
+  "ad": "pipx",
+  "aciklama": "Python uygulamalarını ayrı ortamlarda kurar",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "python",
+    "paket"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "pypa/pipx"
+  },
+  "kurulum": {
+    "apt": "pipx",
+    "cargo": null,
+    "flatpak": null
+  },
+  "komutlar": {
+    "apt": "pipx"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-29",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}
