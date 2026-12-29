@@ -12,10 +12,39 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - run: cargo fmt --check
+      - run: cargo fmt --all --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
       - name: The catalog is valid
         run: cargo run --locked -- doğrula catalog
-      - name: The website shows the same catalog
-        run: tools/site.sh && git diff --exit-code docs/katalog.js
+      - name: The website shows the same catalog and plans
+        run: tools/site.sh && git diff --exit-code docs/katalog.js && tools/check-site.sh
+
+  # Runs for every catalog contribution: does the source exist, is it the pinned version, is the language right?
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Sources of the changed entries
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          mapfile -t changed < <(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'catalog/*.json')
+          if [ "${#changed[@]}" -gt 0 ]; then tools/check-sources.sh "${changed[@]}"; else echo "no entry changed"; fi
+
+  window:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libadwaita-1-dev xvfb xauth dbus-daemon adwaita-icon-theme
+      - run: cargo clippy --locked -p foxcenter-gui --all-targets -- -D warnings
+      - run: dbus-run-session -- xvfb-run -a cargo test --locked -p foxcenter-gui
+        env:
+          GSK_RENDERER: cairo
+          GSETTINGS_BACKEND: memory

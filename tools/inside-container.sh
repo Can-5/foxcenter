@@ -24,14 +24,16 @@ window=yes
 case $ID in
   fedora)
     own=dnf
-    dnf install -y -q /paket/*.rpm > /dev/null
+    bring() { dnf install -y -q "$@" > /dev/null; }
+    files=(/paket/foxcenter-gui-*.rpm /paket/foxcenter-[0-9]*.rpm)
     packages() { rpm -qa | sort; }
     add() { dnf install -y -q "$1" > /dev/null; }
     ;;
   arch)
     own=pacman
     pacman -Sy --noconfirm > /dev/null
-    pacman -U --noconfirm /paket/*.pkg.tar.zst > /dev/null
+    bring() { pacman -U --noconfirm "$@" > /dev/null; }
+    files=(/paket/foxcenter-gui-*.pkg.tar.zst /paket/foxcenter-[0-9]*.pkg.tar.zst)
     packages() { pacman -Q; }
     add() { pacman -S --noconfirm "$1" > /dev/null; }
     ;;
@@ -39,25 +41,26 @@ case $ID in
     own=apt
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
-    if [[ $release == debian12 ]]; then # its GTK is older than 4.14
-      window=no
-      apt-get install -y -qq /paket/foxcenter_*.deb > /dev/null
-    else
-      apt-get install -y -qq /paket/*.deb > /dev/null
-    fi
+    bring() { apt-get install -y -qq "$@" > /dev/null; }
+    files=(/paket/foxcenter-gui_*.deb /paket/foxcenter_*.deb)
+    if [[ $release == debian12 ]]; then window=no; fi # its GTK is older than 4.14
     packages() { dpkg-query --show --showformat='${Package} ${Version} ${Status}\n' | grep ' installed$'; }
     add() { apt-get install -y -qq "$1" > /dev/null; }
     ;;
 esac
-ok "package installed"
 
 if [[ $window == yes ]]; then
+  bring "${files[0]}"
+  if command -v foxcenter > /dev/null; then die "the window's package brought the terminal program"; fi
   got=0
   as_user timeout 8 dbus-run-session -- xvfb-run -a foxcenter-gui --dry-run > /window.txt 2>&1 || got=$?
   cat /window.txt
   [[ $got == 124 ]] || die "the window closed by itself: $got"
-  ok "the window opens and stays"
+  ok "the window opens and stays, installed alone"
 fi
+bring "${files[1]}"
+hash -r
+ok "package installed"
 
 expect 0 "Katalog geçerli: 100 öğe" "" doğrula
 expect 0 "birincil dil: Rust" "" mağaza --dil rust

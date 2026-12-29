@@ -34,11 +34,12 @@ mkdir -p "$out"
 tree=$top/foxcenter
 install -Dm755 "target/package-build/$target/release/foxcenter" "$tree/usr/bin/foxcenter"
 install -Dm644 assets/foxcenter-terminal.desktop -t "$tree/usr/share/applications"
-install -Dm644 "assets/$id.svg" -t "$tree/usr/share/icons/hicolor/scalable/apps"
+install -Dm644 "assets/$id.svg" "$tree/usr/share/icons/hicolor/scalable/apps/foxcenter-terminal.svg"
 tree=$top/foxcenter-gui
 install -Dm755 target/gui/release/foxcenter-gui "$tree/usr/bin/foxcenter-gui"
 install -Dm644 "assets/$id.desktop" -t "$tree/usr/share/applications"
 install -Dm644 "assets/$id.metainfo.xml" -t "$tree/usr/share/metainfo"
+install -Dm644 "assets/$id.svg" -t "$tree/usr/share/icons/hicolor/scalable/apps"
 if grep -raqF -- "$HOME" "$top"; then
   echo "a program still holds the path $HOME" >&2
   exit 1
@@ -75,7 +76,8 @@ CONTROL
   dpkg-deb --root-owner-group -Zxz --build "$deb" "$out/$1_${version}_amd64.deb"
 }
 pack_deb foxcenter "Recommends: sudo, git, curl"
-pack_deb foxcenter-gui "Depends: foxcenter (= $version), libgtk-4-1 (>= 4.14), libadwaita-1-0 (>= 1.5), adwaita-icon-theme, pkexec | policykit-1"
+pack_deb foxcenter-gui "Depends: libgtk-4-1 (>= 4.14), libadwaita-1-0 (>= 1.5), adwaita-icon-theme, pkexec | policykit-1
+Recommends: git, curl"
 
 pack_rpm() { # name, relations
   cat > "$top/$1.spec" <<SPEC
@@ -105,7 +107,8 @@ SPEC
 }
 cp LICENSE "$top/LICENSE"
 pack_rpm foxcenter "Recommends: sudo, git, curl"
-pack_rpm foxcenter-gui "Requires: foxcenter = $version, gtk4 >= 4.14, libadwaita >= 1.5, adwaita-icon-theme, polkit"
+pack_rpm foxcenter-gui "Requires: gtk4 >= 4.14, libadwaita >= 1.5, adwaita-icon-theme, polkit
+Recommends: git, curl"
 
 # An Arch package is an archive with a .PKGINFO in front.
 pack_arch() { # name, relations
@@ -131,11 +134,12 @@ INFO
 pack_arch foxcenter "optdepend = sudo: administrator rights
 optdepend = git: dotfiles
 optdepend = curl: catalog updates"
-pack_arch foxcenter-gui "depend = foxcenter=$version
-depend = gtk4
+pack_arch foxcenter-gui "depend = gtk4
 depend = libadwaita
 depend = adwaita-icon-theme
-depend = polkit"
+depend = polkit
+optdepend = git: dotfiles
+optdepend = curl: catalog updates"
 
 mkdir "$top/foxcenter-$version"
 cp "$top/foxcenter/usr/bin/foxcenter" LICENSE README.md "$top/foxcenter-$version/"

@@ -3,6 +3,7 @@ use crate::work::{Place, Wish};
 use adw::prelude::*;
 use foxcenter_core::{Action, Approval, Error, Item, Method, Mode, Outcome, Plan};
 use gtk::glib;
+use std::{cell::RefCell, rc::Rc};
 
 pub enum Answer {
     Yes,
@@ -12,6 +13,8 @@ pub enum Answer {
 
 pub struct Sheet {
     dialog: adw::Dialog,
+    /// What the commands wrote.
+    output: Rc<RefCell<String>>,
     body: adw::Bin,
     bar: gtk::Box,
     title: adw::WindowTitle,
@@ -46,6 +49,7 @@ impl Sheet {
         dialog.present(Some(parent));
         Self {
             dialog,
+            output: Rc::default(),
             body,
             bar,
             title,
@@ -157,9 +161,12 @@ impl Sheet {
         page.append(&scroller);
         self.body.set_child(Some(&page));
         let (sender, lines) = async_channel::unbounded::<String>();
+        self.output.borrow_mut().clear();
+        let output = self.output.clone();
         glib::spawn_future_local(async move {
             let buffer = view.buffer();
             while let Ok(line) = lines.recv().await {
+                output.borrow_mut().push_str(&format!("{line}\n"));
                 buffer.insert(&mut buffer.end_iter(), &format!("{line}\n"));
                 if let Some(bar) = page.first_child().and_downcast::<gtk::ProgressBar>() {
                     bar.pulse();
@@ -175,6 +182,12 @@ impl Sheet {
     /// The last page. `log` keeps the output in sight, so that an error can be read in full.
     pub async fn result(&self, ok: bool, title: &str, text: &str, keep_log: bool) {
         self.dialog.set_can_close(true);
+        let refused = !ok && keep_log && was_refused(&self.output.borrow());
+        let text = if refused {
+            "Yönetici yetkisi verilmedi; bu yüzden komut çalışmadı."
+        } else {
+            text
+        };
         self.title.set_subtitle(if ok { "Tamam" } else { "Olmadı" });
         let page = adw::StatusPage::builder()
             .icon_name(if ok {
@@ -315,8 +328,19 @@ pub fn for_window(error: &Error) -> String {
         Error::AlreadyInstalled { ours: true, .. } | Error::AlreadyDone { ours: true, .. } => {
             "Zaten yapılmış. Geri almak için Yapılanlar sayfasını açın.".into()
         }
-        other => other.to_string(),
+        // The window shows the output under the message, the terminal above it.
+        other => other
+            .to_string()
+            .replace("iletiler yukarıda", "iletiler aşağıda")
+            .replace("iletileri yukarıda", "iletileri aşağıda"),
     }
+}
+
+/// What pkexec writes when the password window was closed or the password was wrong.
+pub fn was_refused(output: &str) -> bool {
+    output
+        .lines()
+        .any(|line| line.ends_with("Request dismissed") || line.ends_with("Not authorized"))
 }
 
 fn plan_page(
@@ -433,4 +457,21 @@ pub fn lines(title: &str, texts: impl IntoIterator<Item = String>, class: &str) 
     }
     group.add(&list);
     group
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_closed_password_window_is_told_apart_from_a_failed_command() {
+        assert!(was_refused(
+            "a\nError executing command as another user: Request dismissed\n"
+        ));
+        assert!(was_refused(
+            "Error executing command as another user: Not authorized\n\nThis incident has been reported.\n"
+        ));
+        assert!(!was_refused("Error: Unable to find a match: black\n"));
+        assert!(for_window(&Error::Manager("x yapılamadı; iletiler yukarıda.".into())).contains("aşağıda"));
+    }
 }

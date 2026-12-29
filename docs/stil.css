@@ -30,7 +30,7 @@ code, .uc, .komutlar dt { font-family: JetBrains, ui-monospace, monospace; font-
 .atla { position: absolute; left: 1rem; top: -4rem; background: var(--gece); color: #fff; padding: .6rem 1rem; z-index: 2; }
 .atla:focus { top: 1rem; }
 
-.ust { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-block: 1.25rem; }
 .marka { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.2rem; color: inherit; text-decoration: none; letter-spacing: -.02em; }
 .ust nav { display: flex; gap: clamp(.9rem, 3vw, 2rem); }
 .ust nav a { color: inherit; text-decoration: none; padding-block: .5rem; }
@@ -44,11 +44,11 @@ h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); font-weight: 850; line-height: 1.0
 
 .magaza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .betiksiz { grid-column: 1 / -1; }
-.diller { display: flex; flex-wrap: wrap; gap: .5rem; }
+.secimler { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
+.secimler label { display: grid; gap: .3rem; font-size: .95rem; color: var(--sis); min-width: 0; }
+.secimler select { font: inherit; font-size: 1rem; color: var(--gece); background: var(--kar); border: 1.5px solid var(--golge); border-radius: 6px; padding: .5rem .6rem; min-height: 2.75rem; width: 100%; }
+.secimler select:hover { border-color: var(--gece); }
 button { font: inherit; color: inherit; cursor: pointer; }
-.diller button { background: none; border: 1.5px solid var(--golge); border-radius: 99px; padding: .4rem .95rem; min-height: 2.6rem; }
-.diller button:hover { border-color: var(--gece); }
-.diller button[aria-pressed=true] { background: var(--gece); border-color: var(--gece); color: #fff; }
 .sayi { color: var(--sis); font-size: .95rem; margin-block: .9rem .5rem; }
 .ogeler { list-style: none; max-height: 25rem; overflow-y: auto; border-block: 1.5px solid var(--golge); scrollbar-color: var(--golge) transparent; }
 .ogeler button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--buz); padding: .7rem .75rem; line-height: 1.4; }
@@ -79,6 +79,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 7vw, 6rem); align-items: start; }
 .iki > div:first-child { display: grid; gap: 1.1rem; }
+.pencere { padding-top: var(--bosluk); display: grid; gap: 2rem; }
+.pencere h2 { max-width: 24ch; }
+.pencere img { width: 100%; height: auto; border-radius: 18px; border: 1.5px solid var(--golge); }
+.pencere .iki { margin-top: 1rem; }
+.moduller { display: grid; gap: 1.1rem; }
+.moduller dt { font-weight: 750; }
+.moduller dd { color: var(--sis); }
 .guvenlik { margin-top: var(--bosluk); padding-block: var(--bosluk); background: var(--buz); }
 .adimlar { display: grid; gap: 1.35rem; padding-left: 1.5rem; }
 .adimlar li { padding-left: .5rem; }
@@ -98,7 +105,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .indir .sar { display: grid; gap: 1.1rem; }
 .indir p { max-width: 44rem; }
 .indir p a { color: #ffa36b; }
-.paketler { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 7vw, 6rem); margin-block: 1.75rem; }
+.paketler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 7vw, 6rem); margin-block: 1.75rem; }
 .paketler article { display: grid; gap: 1rem; justify-items: start; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; }
 .kopya { display: flex; align-items: center; gap: .75rem; width: 100%; background: #111830; border-radius: 6px; padding: .5rem .5rem .5rem 1rem; min-height: 3.75rem; }
 .kopya code { flex: 1; min-width: 0; font-size: .875rem; overflow-wrap: anywhere; }

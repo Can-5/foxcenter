@@ -39,8 +39,10 @@ fn main() -> ExitCode {
             .ok();
         return ExitCode::from(app::FAILED);
     };
-    // The standard says to ignore a relative XDG_STATE_HOME.
-    let state = folder("XDG_STATE_HOME").unwrap_or_else(|| home.join(".local/state"));
+    // The standard says to ignore a relative XDG_STATE_HOME. Inside a Flatpak it points into the sandbox.
+    let state = folder("XDG_STATE_HOME")
+        .filter(|_| !SystemRunner::is_sandboxed())
+        .unwrap_or_else(|| home.join(".local/state"));
     let runner = SystemRunner::new();
     let mut app = App {
         ui,

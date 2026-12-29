@@ -16,27 +16,42 @@ function dugme(yazi, sinif, basinca) {
   return oge;
 }
 
-let dil = "Rust";
+const KATEGORILER = {
+  "gelistirici-araclari": "Geliştirici araçları", "yapay-zeka-araclari": "Yapay zeka araçları", "mcp-sunuculari": "MCP sunucuları",
+  uygulamalar: "Uygulamalar", eklentiler: "Eklentiler", suruculer: "Sürücüler",
+};
+const DAGITIMLAR = { debian: ["Debian", "apt"], ubuntu: ["Ubuntu", "apt"], fedora: ["Fedora", "dnf"], arch: ["Arch Linux", "pacman"] };
+/** The program tries the methods in this order. */
+const YONTEMLER = ["apt", "dnf", "pacman", "flatpak", "cargo", "npm", "pipx"];
+
 let secili = KATALOG.find((oge) => oge.id === "ripgrep") ?? KATALOG[0];
 
-function dilleriCiz() {
+function yontem(oge) {
+  const kendi = DAGITIMLAR[al("dagitim").value][1];
+  if (!oge.dagitimlar.includes(al("dagitim").value)) return undefined;
+  return YONTEMLER.find((ad) => oge.kurulum[ad] && (!["apt", "dnf", "pacman"].includes(ad) || ad === kendi));
+}
+
+function secenekleriKur() {
   const sayilar = new Map();
   for (const oge of KATALOG) sayilar.set(oge.dil, (sayilar.get(oge.dil) ?? 0) + 1);
-  const diller = [...sayilar].sort((a, b) => b[1] - a[1]).map(([ad]) => ad);
-  for (const ad of ["Tümü", ...diller]) {
-    const oge = dugme(ad, "", () => {
-      dil = ad;
-      for (const diger of al("diller").children) diger.setAttribute("aria-pressed", String(diger === oge));
-      listeyiCiz();
-    });
-    oge.setAttribute("aria-pressed", String(ad === dil));
-    al("diller").append(oge);
-  }
+  const diller = [...sayilar].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr"));
+  al("dagitim").append(...Object.entries(DAGITIMLAR).map(([ad, [yazi]]) => new Option(yazi, ad)));
+  al("kategori").append(new Option("Tümü", ""), ...Object.entries(KATEGORILER).map(([ad, yazi]) => new Option(yazi, ad)));
+  al("dil").append(new Option("Tümü", ""), ...diller.map(([ad, sayi]) => new Option(`${ad} (${sayi})`, ad)));
+  al("dagitim").value = "ubuntu";
+  al("dil").value = "Rust";
+  for (const ad of ["kategori", "dil"]) al(ad).addEventListener("change", listeyiCiz);
+  al("dagitim").addEventListener("change", () => {
+    listeyiCiz();
+    planiCiz();
+  });
 }
 
 function listeyiCiz() {
-  const uygun = KATALOG.filter((oge) => dil === "Tümü" || oge.dil === dil);
-  al("sayi").textContent = dil === "Tümü" ? `${uygun.length} araç` : `Birincil dili ${dil} olan ${uygun.length} araç`;
+  const uygun = KATALOG.filter((oge) =>
+    (!al("dil").value || oge.dil === al("dil").value) && (!al("kategori").value || oge.kategori === al("kategori").value) && yontem(oge));
+  al("sayi").textContent = uygun.length ? `${uygun.length} öğe` : "Bu seçimlere uyan öğe yok. Dili veya kategoriyi değiştirin.";
   al("ogeler").replaceChildren(...uygun.map((oge) => {
     const satir = dugme("", "", () => {
       secili = oge;
@@ -52,27 +67,54 @@ function listeyiCiz() {
   al("ogeler").scrollTop = satir ? satir.offsetTop - al("ogeler").offsetTop : 0;
 }
 
+/** The same text as the program's plan for another distribution. */
 function plan(oge) {
-  const apt = oge.kurulum.apt;
-  return apt
-    ? { komut: `sudo apt-get install --yes --no-remove -- ${apt}`, kaynak: "Dağıtımınızın paket deposu, imzayı apt denetler", sudo: true, program: oge.komutlar.apt ?? oge.id }
-    : { komut: `cargo install --locked --version ${oge.surum} -- ${oge.kurulum.cargo}`, kaynak: `crates.io, sürüm ${oge.surum} sabit, özeti cargo denetler`, sudo: false, program: oge.komutlar.cargo ?? oge.id };
+  const yol = yontem(oge);
+  if (!yol) return undefined;
+  const paket = oge.kurulum[yol];
+  const depo = `${DAGITIMLAR[al("dagitim").value][0]} paket deposu, imzayı ${yol} denetler`;
+  const derleme = "Derleme sırasında paketin ve bağımlılıklarının derleme kodu sizin yetkinizle çalışır.";
+  const tarif = {
+    apt: { komutlar: [`sudo apt-get install --yes --no-remove -- ${paket}`], kaynak: depo, sudo: true },
+    dnf: { komutlar: [`sudo dnf install --assumeyes -- ${paket}`], kaynak: depo, sudo: true },
+    pacman: { komutlar: [`sudo pacman -S --noconfirm --needed -- ${paket}`], kaynak: depo, sudo: true },
+    flatpak: {
+      komutlar: ["flatpak remote-add --user --if-not-exists -- flathub https://dl.flathub.org/repo/flathub.flatpakrepo", `flatpak install --user --noninteractive -- flathub ${paket}`],
+      kaynak: "Flathub, imzayı flatpak denetler",
+    },
+    cargo: { komutlar: [`cargo install --locked --version ${oge.surum} -- ${paket}`], kaynak: `crates.io, sürüm ${oge.surum} sabit, özeti cargo denetler`, not: derleme },
+    npm: {
+      komutlar: [`npm install --global --prefix ~/.local --no-fund --no-audit -- ${paket}@${oge.surum}`], kaynak: `npmjs.com, sürüm ${oge.surum} sabit, özeti npm denetler`,
+      not: "Kurulum sırasında paketin ve bağımlılıklarının kurulum betikleri sizin yetkinizle çalışabilir. Bağımlılıkların sürümü sabit değildir.",
+    },
+    pipx: {
+      komutlar: [`pipx install ${paket}==${oge.surum}`], kaynak: `PyPI, sürüm ${oge.surum} sabit`,
+      not: "Paket ve bağımlılıkları kurulurken derleme kodu çalışabilir. Bağımlılıkların sürümü sabit değildir.",
+    },
+  }[yol];
+  return { ...tarif, program: yol === "flatpak" ? undefined : oge.komutlar?.[yol] };
 }
 
 function planiCiz() {
-  const { komut, kaynak, sudo } = plan(secili);
+  const istem = yap("p", "", yap("span", "istem", "$ "), `foxcenter kur ${secili.id}`);
+  const tarif = plan(secili);
+  if (!tarif) {
+    al("uc").replaceChildren(istem, yap("p", "", `${secili.id}, ${DAGITIMLAR[al("dagitim").value][0]} için katalogda yok. Listeden başka bir öğe seçin.`));
+    al("yanit").replaceChildren();
+    return;
+  }
   const satir = (ad, deger) => yap("div", "", yap("dt", "", ad), yap("dd", "", deger));
   al("uc").replaceChildren(
-    yap("p", "", yap("span", "istem", "$ "), `foxcenter kur ${secili.id}`),
+    istem,
     yap("p", "baslik", `Kurulum planı: ${secili.id}`),
     yap("dl", "",
-      satir("Komut", yap("strong", "", komut)),
-      satir("Kaynak", kaynak),
-      satir("Yetki", sudo ? "yönetici (sudo), ayrıca sorulur" : "normal kullanıcı"),
-      ...(sudo ? [] : [satir("Not", "Derleme sırasında paketin ve bağımlılıklarının derleme kodu sizin yetkinizle çalışır.")])),
+      ...tarif.komutlar.map((komut) => satir("Komut", yap("strong", "", komut))),
+      satir("Kaynak", tarif.kaynak),
+      satir("Yetki", tarif.sudo ? "yönetici (sudo), ayrıca sorulur" : "normal kullanıcı"),
+      ...(tarif.not ? [satir("Not", tarif.not)] : [])),
   );
-  sor("Bu komut çalıştırılsın mı?", () => {
-    if (sudo) sor("Bu adım yönetici yetkisi ister. sudo kullanılsın mı?", bitir);
+  sor(tarif.komutlar.length > 1 ? "Bu komutlar sırayla çalıştırılsın mı?" : "Bu komut çalıştırılsın mı?", () => {
+    if (tarif.sudo) sor("Bu adım yönetici yetkisi ister. sudo kullanılsın mı?", bitir);
     else bitir();
   });
 }
@@ -98,7 +140,7 @@ function sor(soru, evet) {
 function bitir() {
   al("uc").append(
     yap("p", "iyi", `${secili.id} kuruldu.`),
-    yap("p", "", `Çalıştırmak için: ${plan(secili).program}`),
+    ...(plan(secili)?.program ? [yap("p", "", `Çalıştırmak için: ${plan(secili).program}`)] : []),
     yap("p", "", `Geri almak için: foxcenter geri-al ${secili.id}`),
   );
   basaDon();
@@ -124,7 +166,7 @@ function kopyalariKur() {
   }
 }
 
-dilleriCiz();
+secenekleriKur();
 listeyiCiz();
 planiCiz();
 kopyalariKur();

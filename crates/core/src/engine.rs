@@ -198,6 +198,10 @@ impl<'a> Engine<'a> {
                         ]
                     }
                     Method::Pacman => vec!["Birlikte gelen bağımlılıklar kalır.".into()],
+                    Method::Flatpak => vec![
+                        "Paylaşılan çalışma ortamları kalır. Kullanılmayanları silmek için: flatpak uninstall --user --unused"
+                            .into(),
+                    ],
                     _ => vec![],
                 };
             }
