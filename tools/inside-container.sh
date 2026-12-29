@@ -21,7 +21,7 @@ state=/home/deneme/.local/state/foxcenter/kurulumlar.json
 
 if [[ $ID == fedora ]]; then
   dnf install -y -q cargo gcc util-linux > /dev/null
-  rpm -i /paket/*.rpm
+  dnf install -y -q /paket/*.rpm > /dev/null
   packages() { rpm -qa | sort; }
 else
   export DEBIAN_FRONTEND=noninteractive

@@ -37,9 +37,13 @@ impl Ui<'_> {
     }
 
     pub fn line(&mut self, text: &str) {
-        if writeln!(self.out, "{text}").is_err() {
-            // The reader is gone, as in `foxcenter mağaza | head`.
-            std::process::exit(0);
+        if let Err(error) = writeln!(self.out, "{text}") {
+            // A reader that left, as in `foxcenter mağaza | head`, is fine. A full disk is not.
+            if error.kind() == std::io::ErrorKind::BrokenPipe {
+                std::process::exit(0);
+            }
+            self.error(&format!("Çıktı yazılamadı: {error}"));
+            std::process::exit(1);
         }
     }
 

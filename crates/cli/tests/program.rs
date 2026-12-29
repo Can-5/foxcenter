@@ -41,3 +41,14 @@ fn wrong_use_and_failure_have_codes_of_their_own() {
     );
     assert_eq!(foxcenter(home, &["doğrula", "/yok"]).status.code(), Some(1));
 }
+
+#[test]
+fn output_that_cannot_be_written_is_a_failure() {
+    let full = std::fs::File::options().write(true).open("/dev/full").unwrap();
+    let status = Command::new(env!("CARGO_BIN_EXE_foxcenter"))
+        .arg("mağaza")
+        .stdout(full)
+        .status()
+        .unwrap();
+    assert_eq!(status.code(), Some(1));
+}

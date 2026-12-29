@@ -13,7 +13,7 @@ sudo apt install ./foxcenter_0.1.0_amd64.deb        # Debian, Ubuntu
 sudo dnf install ./foxcenter-0.1.0-1.x86_64.rpm     # Fedora
 ```
 
-Fedora'da bu sürüm yalnızca cargo ile kurulan Rust araçlarını kurabilir; dnf desteği yoktur. Paketler imzalı değildir, `SHA256SUMS` ile karşılaştırabilirsiniz.
+Fedora'da bu sürüm yalnızca cargo ile kurulan Rust araçlarını kurabilir; dnf desteği yoktur. Paketler imzalı değildir, `SHA256SUMS` ile karşılaştırabilirsiniz. Fedora'da `rpm -i` imzasız paketi reddeder; `dnf install` kullanın.
 
 Kaynaktan: `cargo build --release`, program `target/release/foxcenter` olur.
 
