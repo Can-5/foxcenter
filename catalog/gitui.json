@@ -13,11 +13,13 @@
     "repo": "gitui-org/gitui"
   },
   "kurulum": {
-    "apt": null,
-    "cargo": "gitui",
-    "flatpak": null
+    "dnf": "gitui",
+    "pacman": "gitui",
+    "cargo": "gitui"
   },
   "komutlar": {
+    "dnf": "gitui",
+    "pacman": "gitui",
     "cargo": "gitui"
   },
   "dagitimlar": [

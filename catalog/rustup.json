@@ -1,0 +1,37 @@
+{
+  "id": "rustup",
+  "ad": "rustup",
+  "aciklama": "Rust derleyicisini kurar ve sürümlerini yönetir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "rust",
+    "sürüm"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "rust-lang/rustup"
+  },
+  "kurulum": {
+    "apt": "rustup",
+    "dnf": "rustup",
+    "pacman": "rustup"
+  },
+  "komutlar": {
+    "apt": "rustup",
+    "dnf": "rustup-init",
+    "pacman": "rustup"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT OR Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

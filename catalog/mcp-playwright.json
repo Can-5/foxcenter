@@ -1,0 +1,33 @@
+{
+  "id": "mcp-playwright",
+  "ad": "mcp-playwright",
+  "aciklama": "Yapay zekanın tarayıcı kullanmasını sağlar",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "tarayıcı",
+    "test"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "microsoft/playwright-mcp"
+  },
+  "kurulum": {
+    "npm": "@playwright/mcp"
+  },
+  "komutlar": {
+    "npm": "playwright-mcp"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.0.88"
+  }
+}

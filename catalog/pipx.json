@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "pipx",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "pipx",
+    "pacman": "python-pipx"
   },
   "komutlar": {
-    "apt": "pipx"
+    "apt": "pipx",
+    "dnf": "pipx",
+    "pacman": "pipx"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",

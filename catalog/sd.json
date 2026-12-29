@@ -14,11 +14,12 @@
   },
   "kurulum": {
     "apt": "sd",
-    "cargo": "sd",
-    "flatpak": null
+    "pacman": "sd",
+    "cargo": "sd"
   },
   "komutlar": {
     "apt": "sd",
+    "pacman": "sd",
     "cargo": "sd"
   },
   "dagitimlar": [

@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "shfmt",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "shfmt",
+    "pacman": "shfmt"
   },
   "komutlar": {
-    "apt": "shfmt"
+    "apt": "shfmt",
+    "dnf": "shfmt",
+    "pacman": "shfmt"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "BSD-3-Clause",
   "guncelleme_tarihi": "2026-12-29",

@@ -1,0 +1,30 @@
+{
+  "id": "audacity",
+  "ad": "audacity",
+  "aciklama": "Ses kaydeder ve düzenler",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "ses",
+    "kayıt"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "audacity/audacity"
+  },
+  "kurulum": {
+    "flatpak": "org.audacityteam.Audacity"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

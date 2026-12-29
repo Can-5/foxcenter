@@ -1,0 +1,35 @@
+{
+  "id": "mesa-amd",
+  "ad": "mesa-amd",
+  "aciklama": "AMD ekran kartları için Vulkan sürücüsü",
+  "kategori": "suruculer",
+  "etiketler": [
+    "ekran kartı",
+    "amd"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "web",
+    "adres": "https://gitlab.freedesktop.org/mesa/mesa"
+  },
+  "kurulum": {
+    "apt": "mesa-vulkan-drivers",
+    "dnf": "mesa-vulkan-drivers",
+    "pacman": "vulkan-radeon"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "donanim": [
+    "pci:1002:03"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.can5.foxcenter</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>FoxCenter</name>
+  <summary>Komutu gösteren, onay isteyen ve geri alan uygulama mağazası</summary>
+  <developer id="io.github.can-5"><name>Can-5</name></developer>
+  <description>
+    <p>FoxCenter, Linux için bir uygulama mağazasıdır. Öğeleri kategoriye ve birincil programlama diline göre süzer; apt, dnf, pacman, flatpak, cargo, npm veya pipx ile kurar.</p>
+    <p>Her komut çalışmadan önce gösterilir. Yönetici yetkisi ayrıca sorulur. Yapılan her şey geri alınabilir. Telemetri yoktur.</p>
+  </description>
+  <launchable type="desktop-id">io.github.can5.foxcenter.desktop</launchable>
+  <url type="homepage">https://can-5.github.io/foxcenter/</url>
+  <url type="bugtracker">https://github.com/Can-5/foxcenter/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.3.0" date="2026-12-30"/>
+    <release version="0.1.0" date="2026-12-29"/>
+  </releases>
+</component>

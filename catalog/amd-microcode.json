@@ -1,0 +1,35 @@
+{
+  "id": "amd-microcode",
+  "ad": "amd-microcode",
+  "aciklama": "AMD işlemciler için güvenlik ve hata düzeltmeleri. Debian'da non-free-firmware deposu ister",
+  "kategori": "suruculer",
+  "etiketler": [
+    "işlemci",
+    "amd"
+  ],
+  "dil": "Veri",
+  "kaynak": {
+    "tur": "web",
+    "adres": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git"
+  },
+  "kurulum": {
+    "apt": "amd64-microcode",
+    "dnf": "amd-ucode-firmware",
+    "pacman": "amd-ucode"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "donanim": [
+    "cpu:AuthenticAMD"
+  ],
+  "lisans": "LicenseRef-AMD",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

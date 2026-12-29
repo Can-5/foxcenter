@@ -1,0 +1,35 @@
+{
+  "id": "aichat",
+  "ad": "aichat",
+  "aciklama": "Birçok yapay zeka sağlayıcısıyla terminalden konuşur",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "cli",
+    "sohbet"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "sigoden/aichat"
+  },
+  "kurulum": {
+    "pacman": "aichat",
+    "cargo": "aichat"
+  },
+  "komutlar": {
+    "pacman": "aichat",
+    "cargo": "aichat"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT OR Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.30.0"
+  }
+}

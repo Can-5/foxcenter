@@ -1,0 +1,30 @@
+{
+  "id": "kdenlive",
+  "ad": "kdenlive",
+  "aciklama": "Video kurgular",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "video",
+    "kurgu"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "KDE/kdenlive"
+  },
+  "kurulum": {
+    "flatpak": "org.kde.kdenlive"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

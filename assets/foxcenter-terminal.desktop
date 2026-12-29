@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FoxCenter (terminal)
+GenericName=Uygulama mağazası
+Comment=Uygulamaları terminalde bulun, onayınızla kurun ve geri alın
+Exec=foxcenter
+Icon=io.github.can5.foxcenter
+Terminal=true
+Categories=System;PackageManager;ConsoleOnly;
+Keywords=mağaza;kurulum;paket;apt;dnf;pacman;flatpak;cargo;

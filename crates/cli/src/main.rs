@@ -7,11 +7,11 @@ mod tests;
 mod ui;
 
 use app::App;
-use foxcenter_core::{Distro, Records, SystemRunner};
+use foxcenter_core::{Distro, Hardware, SystemRunner};
 use std::{
     env,
     io::{self, IsTerminal},
-    path::{Path, PathBuf},
+    path::PathBuf,
     process::ExitCode,
 };
 
@@ -28,27 +28,27 @@ fn main() -> ExitCode {
         color: terminal && !set("NO_COLOR") && env::var_os("TERM").is_none_or(|term| term != "dumb"),
         interactive: terminal && io::stdin().is_terminal(),
     };
-    let Some(state) = state_folder() else {
-        ui.err
-            .write_all("Hata: HOME ortam değişkeni ayarlı değil.\n".as_bytes())
-            .ok();
-        return ExitCode::from(app::FAILED);
-    };
-    let mut app = App {
-        ui,
-        runner: &SystemRunner,
-        distro: Distro::detect(Path::new("/etc/os-release")),
-        records: Records::at(state.join("foxcenter/kurulumlar.json")),
-    };
-    ExitCode::from(app.run(args))
-}
-
-/// `$XDG_STATE_HOME`, or where it is by default. The standard says to ignore relative paths.
-fn state_folder() -> Option<PathBuf> {
     let folder = |name| {
         env::var_os(name)
             .map(PathBuf::from)
             .filter(|path| path.is_absolute())
     };
-    folder("XDG_STATE_HOME").or_else(|| Some(folder("HOME")?.join(".local/state")))
+    let Some(home) = folder("HOME") else {
+        ui.err
+            .write_all("Hata: HOME ortam değişkeni ayarlı değil.\n".as_bytes())
+            .ok();
+        return ExitCode::from(app::FAILED);
+    };
+    // The standard says to ignore a relative XDG_STATE_HOME.
+    let state = folder("XDG_STATE_HOME").unwrap_or_else(|| home.join(".local/state"));
+    let runner = SystemRunner::new();
+    let mut app = App {
+        ui,
+        runner: &runner,
+        distro: Distro::detect(&runner),
+        hardware: Hardware::detect(),
+        home,
+        state: state.join("foxcenter"),
+    };
+    ExitCode::from(app.run(args))
 }

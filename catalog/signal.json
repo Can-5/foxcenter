@@ -1,0 +1,30 @@
+{
+  "id": "signal",
+  "ad": "signal",
+  "aciklama": "Uçtan uca şifreli mesajlaşma",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "mesaj",
+    "gizlilik"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "signalapp/Signal-Desktop"
+  },
+  "kurulum": {
+    "flatpak": "org.signal.Signal"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "AGPL-3.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

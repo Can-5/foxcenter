@@ -1,0 +1,35 @@
+{
+  "id": "codex",
+  "ad": "codex",
+  "aciklama": "OpenAI'nin terminalde çalışan kodlama ajanı",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "kod",
+    "ajan"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "openai/codex"
+  },
+  "kurulum": {
+    "pacman": "openai-codex",
+    "npm": "@openai/codex"
+  },
+  "komutlar": {
+    "pacman": "codex",
+    "npm": "codex"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.180.0"
+  }
+}

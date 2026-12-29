@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "git-delta",
-    "cargo": "git-delta",
-    "flatpak": null
+    "dnf": "git-delta",
+    "pacman": "git-delta",
+    "cargo": "git-delta"
   },
   "komutlar": {
     "apt": "delta",
+    "dnf": "delta",
+    "pacman": "delta",
     "cargo": "delta"
   },
   "dagitimlar": [

@@ -1,0 +1,30 @@
+{
+  "id": "zed",
+  "ad": "zed",
+  "aciklama": "Hızlı ve ortak çalışmaya uygun kod editörü",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "editör",
+    "kod"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "zed-industries/zed"
+  },
+  "kurulum": {
+    "flatpak": "dev.zed.Zed"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

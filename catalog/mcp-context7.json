@@ -1,0 +1,33 @@
+{
+  "id": "mcp-context7",
+  "ad": "mcp-context7",
+  "aciklama": "Kitaplıkların güncel belgelerini getirir",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "belge",
+    "kod"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "upstash/context7"
+  },
+  "kurulum": {
+    "npm": "@upstash/context7-mcp"
+  },
+  "komutlar": {
+    "npm": "context7-mcp"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "4.9.21"
+  }
+}

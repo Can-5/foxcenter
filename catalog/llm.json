@@ -1,0 +1,33 @@
+{
+  "id": "llm",
+  "ad": "llm",
+  "aciklama": "Dil modellerini komut satırından ve boru hattında kullanır",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "cli",
+    "model"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "simonw/llm"
+  },
+  "kurulum": {
+    "pipx": "llm"
+  },
+  "komutlar": {
+    "pipx": "llm"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.38"
+  }
+}

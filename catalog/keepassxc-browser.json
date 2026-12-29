@@ -1,0 +1,28 @@
+{
+  "id": "keepassxc-browser",
+  "ad": "keepassxc-browser",
+  "aciklama": "KeePassXC parolalarını tarayıcıda doldurur",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "tarayıcı",
+    "parola"
+  ],
+  "dil": "JavaScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "keepassxreboot/keepassxc-browser"
+  },
+  "kurulum": {
+    "apt": "webext-keepassxc-browser"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

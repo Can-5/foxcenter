@@ -1,20 +1,23 @@
-use std::{fs, path::Path};
+use crate::{Method, Runner};
+use std::path::Path;
 
 /// The Linux distribution, as far as installing cares.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Distro {
-    /// A name used in the catalog's `dagitimlar`: "debian", "ubuntu", ...
+    /// A name used in the catalog's `dagitimlar`: one of [`Distro::FAMILIES`], or an unknown one.
     pub family: String,
     pub name: String,
 }
 
 impl Distro {
-    pub const APT: [&str; 2] = ["debian", "ubuntu"];
+    pub const FAMILIES: [&str; 4] = ["debian", "ubuntu", "fedora", "arch"];
 
     pub fn named(family: &str) -> Option<Self> {
         let name = match family {
             "debian" => "Debian",
             "ubuntu" => "Ubuntu",
+            "fedora" => "Fedora",
+            "arch" => "Arch Linux",
             _ => return None,
         };
         Some(Self {
@@ -23,8 +26,8 @@ impl Distro {
         })
     }
 
-    pub fn detect(os_release: &Path) -> Self {
-        Self::parse(&fs::read_to_string(os_release).unwrap_or_default())
+    pub fn detect(runner: &dyn Runner) -> Self {
+        Self::parse(&runner.read(Path::new("/etc/os-release")).unwrap_or_default())
     }
 
     /// Derivatives count as what they build on: Linux Mint says `ID_LIKE="ubuntu debian"`.
@@ -39,7 +42,7 @@ impl Distro {
         let like = field("ID_LIKE").unwrap_or_default();
         let family = std::iter::once(id.as_str())
             .chain(like.split_whitespace())
-            .find(|name| ["debian", "ubuntu", "fedora", "arch"].contains(name))
+            .find(|name| Self::FAMILIES.contains(name))
             .unwrap_or(&id)
             .to_owned();
         let name = field("PRETTY_NAME").filter(|name| !name.is_empty() && !name.contains(char::is_control));
@@ -49,8 +52,14 @@ impl Distro {
         }
     }
 
-    pub fn has_apt(&self) -> bool {
-        Self::APT.contains(&self.family.as_str())
+    /// The package manager this distribution comes with.
+    pub fn manager(&self) -> Option<Method> {
+        match self.family.as_str() {
+            "debian" | "ubuntu" => Some(Method::Apt),
+            "fedora" => Some(Method::Dnf),
+            "arch" => Some(Method::Pacman),
+            _ => None,
+        }
     }
 }
 
@@ -67,8 +76,12 @@ mod tests {
         );
         assert_eq!(family("ID=ubuntu\nID_LIKE=debian\n"), "ubuntu");
         assert_eq!(family("ID=linuxmint\nID_LIKE=\"ubuntu debian\"\n"), "ubuntu");
-        assert_eq!(family("ID=fedora\n"), "fedora");
-        assert!(!Distro::parse("ID=fedora\n").has_apt());
+        assert_eq!(family("ID=manjaro\nID_LIKE=arch\n"), "arch");
+        assert_eq!(Distro::parse("ID=fedora\n").manager(), Some(Method::Dnf));
+        assert_eq!(
+            Distro::parse("ID=opensuse-leap\nID_LIKE=\"suse\"\n").manager(),
+            None
+        );
     }
 
     #[test]

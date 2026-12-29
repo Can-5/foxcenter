@@ -1,0 +1,33 @@
+{
+  "id": "mcp-supabase",
+  "ad": "mcp-supabase",
+  "aciklama": "Supabase projelerini yönetir, erişim anahtarı ister",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "veritabanı",
+    "supabase"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "supabase/mcp"
+  },
+  "kurulum": {
+    "npm": "@supabase/mcp-server-supabase"
+  },
+  "komutlar": {
+    "npm": "mcp-server-supabase"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.23.0"
+  }
+}

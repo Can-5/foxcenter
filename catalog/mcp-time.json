@@ -1,0 +1,33 @@
+{
+  "id": "mcp-time",
+  "ad": "mcp-time",
+  "aciklama": "Saat ve saat dilimi dönüşümü sağlar",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "zaman",
+    "resmi"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "modelcontextprotocol/servers"
+  },
+  "kurulum": {
+    "pipx": "mcp-server-time"
+  },
+  "komutlar": {
+    "pipx": "mcp-server-time"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2026.12.25"
+  }
+}

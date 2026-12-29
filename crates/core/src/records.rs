@@ -2,11 +2,18 @@ use crate::{Error, Method};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, fs, io, path::PathBuf};
 
-/// What FoxCenter installed, so that undo touches nothing else.
+/// What FoxCenter did, so that undo touches nothing else.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Record {
-    pub yontem: Method,
-    pub paket: String,
+#[serde(untagged)]
+pub enum Record {
+    Package {
+        yontem: Method,
+        paket: String,
+    },
+    /// A step of a module. Its undo commands are in the program, not in this file.
+    Step {
+        adim: String,
+    },
 }
 
 #[derive(Debug, Clone)]
@@ -41,20 +48,25 @@ impl Records {
         self.save(&all)
     }
 
-    /// Writes beside the file and renames, so a crash leaves the old or the new list, never half of one.
     fn save(&self, all: &BTreeMap<String, Record>) -> Result<(), Error> {
-        let write = || -> io::Result<()> {
-            if let Some(folder) = self.file.parent() {
-                fs::create_dir_all(folder)?;
-            }
-            let beside = self.file.with_extension("json.yeni");
-            fs::write(&beside, serde_json::to_string_pretty(all)? + "\n")?;
-            fs::rename(beside, &self.file)
-        };
-        write().map_err(|error| self.error("yazılamadı", &error))
+        serde_json::to_string_pretty(all)
+            .map_err(io::Error::from)
+            .and_then(|text| write_whole(&self.file, (text + "\n").as_bytes()))
+            .map_err(|error| self.error("yazılamadı", &error))
     }
 
     fn error(&self, what: &str, error: &dyn std::fmt::Display) -> Error {
         Error::Records(format!("Kurulum kaydı {what}: {} ({error})", self.file.display()))
     }
+}
+
+/// Writes beside the file and renames, so a crash leaves the old or the new text, never half of one.
+pub(crate) fn write_whole(file: &std::path::Path, bytes: &[u8]) -> io::Result<()> {
+    if let Some(folder) = file.parent() {
+        fs::create_dir_all(folder)?;
+    }
+    let mut beside = file.as_os_str().to_owned();
+    beside.push(".yeni");
+    fs::write(&beside, bytes)?;
+    fs::rename(&beside, file)
 }

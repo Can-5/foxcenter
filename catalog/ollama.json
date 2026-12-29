@@ -1,0 +1,33 @@
+{
+  "id": "ollama",
+  "ad": "ollama",
+  "aciklama": "Dil modellerini kendi bilgisayarınızda çalıştırır",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "yerel",
+    "model"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ollama/ollama"
+  },
+  "kurulum": {
+    "dnf": "ollama",
+    "pacman": "ollama"
+  },
+  "komutlar": {
+    "dnf": "ollama",
+    "pacman": "ollama"
+  },
+  "dagitimlar": [
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

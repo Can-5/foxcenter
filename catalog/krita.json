@@ -1,0 +1,30 @@
+{
+  "id": "krita",
+  "ad": "krita",
+  "aciklama": "Dijital resim ve çizim için",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "görsel",
+    "çizim"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "KDE/krita"
+  },
+  "kurulum": {
+    "flatpak": "org.kde.krita"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

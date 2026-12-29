@@ -1,0 +1,30 @@
+{
+  "id": "inkscape",
+  "ad": "inkscape",
+  "aciklama": "Vektörel çizim yapar, SVG düzenler",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "görsel",
+    "vektör"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "web",
+    "adres": "https://gitlab.com/inkscape/inkscape"
+  },
+  "kurulum": {
+    "flatpak": "org.inkscape.Inkscape"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-2.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

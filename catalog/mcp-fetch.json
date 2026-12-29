@@ -1,0 +1,33 @@
+{
+  "id": "mcp-fetch",
+  "ad": "mcp-fetch",
+  "aciklama": "Web sayfasını okuyup metne çevirir",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "web",
+    "resmi"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "modelcontextprotocol/servers"
+  },
+  "kurulum": {
+    "pipx": "mcp-server-fetch"
+  },
+  "komutlar": {
+    "pipx": "mcp-server-fetch"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2026.12.25"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "firefox",
+  "ad": "firefox",
+  "aciklama": "Mozilla'nın özgür web tarayıcısı",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "web",
+    "tarayıcı"
+  ],
+  "dil": "JavaScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "mozilla-firefox/firefox"
+  },
+  "kurulum": {
+    "flatpak": "org.mozilla.firefox"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MPL-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

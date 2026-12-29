@@ -1,0 +1,33 @@
+{
+  "id": "mcp-notion",
+  "ad": "mcp-notion",
+  "aciklama": "Notion sayfalarını okur ve düzenler, API anahtarı ister",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "not",
+    "notion"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "makenotion/notion-mcp-server"
+  },
+  "kurulum": {
+    "npm": "@notionhq/notion-mcp-server"
+  },
+  "komutlar": {
+    "npm": "notion-mcp-server"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2.7.0"
+  }
+}

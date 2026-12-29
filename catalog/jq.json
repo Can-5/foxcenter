@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "jq",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "jq",
+    "pacman": "jq"
   },
   "komutlar": {
-    "apt": "jq"
+    "apt": "jq",
+    "dnf": "jq",
+    "pacman": "jq"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",

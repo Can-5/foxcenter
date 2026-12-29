@@ -1,0 +1,35 @@
+{
+  "id": "fnm",
+  "ad": "fnm",
+  "aciklama": "Node.js sürümlerini hızla değiştirir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "node",
+    "sürüm"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "Schniz/fnm"
+  },
+  "kurulum": {
+    "pacman": "fnm",
+    "cargo": "fnm"
+  },
+  "komutlar": {
+    "pacman": "fnm",
+    "cargo": "fnm"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "1.39.0"
+  }
+}

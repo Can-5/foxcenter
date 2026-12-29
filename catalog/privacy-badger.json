@@ -1,0 +1,30 @@
+{
+  "id": "privacy-badger",
+  "ad": "privacy-badger",
+  "aciklama": "Sizi siteler arasında izleyenleri öğrenip engeller",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "firefox",
+    "gizlilik"
+  ],
+  "dil": "JavaScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "EFForg/privacybadger"
+  },
+  "kurulum": {
+    "apt": "webext-privacy-badger",
+    "dnf": "mozilla-privacy-badger"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

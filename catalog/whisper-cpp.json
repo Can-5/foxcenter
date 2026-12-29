@@ -1,0 +1,30 @@
+{
+  "id": "whisper-cpp",
+  "ad": "whisper-cpp",
+  "aciklama": "Konuşmayı yerelde yazıya döker",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "yerel",
+    "ses"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ggml-org/whisper.cpp"
+  },
+  "kurulum": {
+    "pacman": "whisper-cpp"
+  },
+  "komutlar": {
+    "pacman": "whisper-cli"
+  },
+  "dagitimlar": [
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

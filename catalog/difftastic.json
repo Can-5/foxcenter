@@ -13,11 +13,13 @@
     "repo": "Wilfred/difftastic"
   },
   "kurulum": {
-    "apt": null,
-    "cargo": "difftastic",
-    "flatpak": null
+    "dnf": "difftastic",
+    "pacman": "difftastic",
+    "cargo": "difftastic"
   },
   "komutlar": {
+    "dnf": "difft",
+    "pacman": "difft",
     "cargo": "difft"
   },
   "dagitimlar": [

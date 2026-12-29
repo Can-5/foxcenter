@@ -1,0 +1,33 @@
+{
+  "id": "mcp-git",
+  "ad": "mcp-git",
+  "aciklama": "Git depolarını okur, arar ve işlem yapar",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "git",
+    "resmi"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "modelcontextprotocol/servers"
+  },
+  "kurulum": {
+    "pipx": "mcp-server-git"
+  },
+  "komutlar": {
+    "pipx": "mcp-server-git"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2026.12.25"
+  }
+}

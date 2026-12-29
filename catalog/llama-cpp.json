@@ -1,0 +1,36 @@
+{
+  "id": "llama-cpp",
+  "ad": "llama-cpp",
+  "aciklama": "GGUF biçimindeki modelleri yerelde çalıştırır",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "yerel",
+    "model"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ggml-org/llama.cpp"
+  },
+  "kurulum": {
+    "apt": "llama.cpp",
+    "dnf": "llama-cpp",
+    "pacman": "llama-cpp"
+  },
+  "komutlar": {
+    "apt": "llama-cli",
+    "dnf": "llama-cli",
+    "pacman": "llama-cli"
+  },
+  "dagitimlar": [
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

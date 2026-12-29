@@ -1,0 +1,27 @@
+{
+  "id": "dark-reader",
+  "ad": "dark-reader",
+  "aciklama": "Bütün sitelere koyu görünüm verir",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "firefox",
+    "görünüm"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "darkreader/darkreader"
+  },
+  "kurulum": {
+    "pacman": "firefox-dark-reader"
+  },
+  "dagitimlar": [
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

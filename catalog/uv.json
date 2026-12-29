@@ -1,0 +1,37 @@
+{
+  "id": "uv",
+  "ad": "uv",
+  "aciklama": "Python sürümlerini, ortamlarını ve paketlerini hızla yönetir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "python",
+    "paket"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "astral-sh/uv"
+  },
+  "kurulum": {
+    "dnf": "uv",
+    "pacman": "uv",
+    "pipx": "uv"
+  },
+  "komutlar": {
+    "dnf": "uv",
+    "pacman": "uv",
+    "pipx": "uv"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT OR Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "0.14.0"
+  }
+}

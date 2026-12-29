@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "hexyl",
-    "cargo": "hexyl",
-    "flatpak": null
+    "dnf": "hexyl",
+    "pacman": "hexyl",
+    "cargo": "hexyl"
   },
   "komutlar": {
     "apt": "hexyl",
+    "dnf": "hexyl",
+    "pacman": "hexyl",
     "cargo": "hexyl"
   },
   "dagitimlar": [

@@ -1,0 +1,33 @@
+{
+  "id": "mcp-sequential-thinking",
+  "ad": "mcp-sequential-thinking",
+  "aciklama": "Sorunları adım adım çözmek için düşünme aracı",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "düşünme",
+    "resmi"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "modelcontextprotocol/servers"
+  },
+  "kurulum": {
+    "npm": "@modelcontextprotocol/server-sequential-thinking"
+  },
+  "komutlar": {
+    "npm": "mcp-server-sequential-thinking"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2.2.2"
+  }
+}

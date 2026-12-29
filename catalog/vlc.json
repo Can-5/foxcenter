@@ -1,0 +1,30 @@
+{
+  "id": "vlc",
+  "ad": "vlc",
+  "aciklama": "Neredeyse her video ve ses dosyasını açar",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "video",
+    "müzik"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "videolan/vlc"
+  },
+  "kurulum": {
+    "flatpak": "org.videolan.VLC"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-2.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

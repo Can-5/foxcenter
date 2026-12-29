@@ -1,0 +1,33 @@
+{
+  "id": "mcp-inspector",
+  "ad": "mcp-inspector",
+  "aciklama": "MCP sunucularını tarayıcıda dener ve inceler",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "geliştirme",
+    "resmi"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "modelcontextprotocol/inspector"
+  },
+  "kurulum": {
+    "npm": "@modelcontextprotocol/inspector"
+  },
+  "komutlar": {
+    "npm": "mcp-inspector"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2.21.0"
+  }
+}

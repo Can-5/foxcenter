@@ -1,0 +1,32 @@
+{
+  "id": "ublock-origin",
+  "ad": "ublock-origin",
+  "aciklama": "Firefox'ta reklam ve izleyicileri engeller",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "firefox",
+    "reklam"
+  ],
+  "dil": "JavaScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "gorhill/uBlock"
+  },
+  "kurulum": {
+    "apt": "webext-ublock-origin-firefox",
+    "dnf": "mozilla-ublock-origin",
+    "pacman": "firefox-ublock-origin"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

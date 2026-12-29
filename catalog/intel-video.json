@@ -1,0 +1,35 @@
+{
+  "id": "intel-video",
+  "ad": "intel-video",
+  "aciklama": "Intel ekran kartlarında videoyu donanımla çözer",
+  "kategori": "suruculer",
+  "etiketler": [
+    "video",
+    "intel"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "intel/media-driver"
+  },
+  "kurulum": {
+    "apt": "intel-media-va-driver",
+    "dnf": "libva-intel-media-driver",
+    "pacman": "intel-media-driver"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "donanim": [
+    "pci:8086:03"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

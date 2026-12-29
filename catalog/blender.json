@@ -1,0 +1,30 @@
+{
+  "id": "blender",
+  "ad": "blender",
+  "aciklama": "3B modelleme, animasyon ve kurgu yapar",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "3b",
+    "animasyon"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "blender/blender"
+  },
+  "kurulum": {
+    "flatpak": "org.blender.Blender"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

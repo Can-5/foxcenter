@@ -1,0 +1,37 @@
+{
+  "id": "podman",
+  "ad": "podman",
+  "aciklama": "Kapsayıcıları root ve arka plan hizmeti olmadan çalıştırır",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "kapsayıcı",
+    "cli"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "podman-container-tools/podman"
+  },
+  "kurulum": {
+    "apt": "podman",
+    "dnf": "podman",
+    "pacman": "podman"
+  },
+  "komutlar": {
+    "apt": "podman",
+    "dnf": "podman",
+    "pacman": "podman"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

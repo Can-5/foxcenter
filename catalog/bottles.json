@@ -1,0 +1,30 @@
+{
+  "id": "bottles",
+  "ad": "bottles",
+  "aciklama": "Windows programlarını ayrı ortamlarda çalıştırır",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "windows",
+    "wine"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "bottlesdevs/Bottles"
+  },
+  "kurulum": {
+    "flatpak": "com.usebottles.bottles"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

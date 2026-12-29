@@ -1,0 +1,32 @@
+{
+  "id": "appindicator",
+  "ad": "appindicator",
+  "aciklama": "GNOME üst çubuğunda uygulama simgelerini gösterir",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "gnome",
+    "panel"
+  ],
+  "dil": "JavaScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ubuntu/gnome-shell-extension-appindicator"
+  },
+  "kurulum": {
+    "apt": "gnome-shell-extension-appindicator",
+    "dnf": "gnome-shell-extension-appindicator",
+    "pacman": "gnome-shell-extension-appindicator"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-2.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

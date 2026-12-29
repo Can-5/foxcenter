@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "tmux",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "tmux",
+    "pacman": "tmux"
   },
   "komutlar": {
-    "apt": "tmux"
+    "apt": "tmux",
+    "dnf": "tmux",
+    "pacman": "tmux"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "ISC",
   "guncelleme_tarihi": "2026-12-29",

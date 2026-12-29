@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "fd-find",
-    "cargo": "fd-find",
-    "flatpak": null
+    "dnf": "fd-find",
+    "pacman": "fd",
+    "cargo": "fd-find"
   },
   "komutlar": {
     "apt": "fdfind",
+    "dnf": "fd",
+    "pacman": "fd",
     "cargo": "fd"
   },
   "dagitimlar": [

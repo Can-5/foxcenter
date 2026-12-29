@@ -1,0 +1,33 @@
+{
+  "id": "mcp-memory",
+  "ad": "mcp-memory",
+  "aciklama": "Konuşmalar arasında bilgiyi yerel bir grafikte tutar",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "bellek",
+    "resmi"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "modelcontextprotocol/servers"
+  },
+  "kurulum": {
+    "npm": "@modelcontextprotocol/server-memory"
+  },
+  "komutlar": {
+    "npm": "mcp-server-memory"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2.2.4"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "flatseal",
+  "ad": "flatseal",
+  "aciklama": "Flatpak uygulamalarının izinlerini gösterir ve değiştirir",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "flatpak",
+    "izin"
+  ],
+  "dil": "JavaScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "tchx84/Flatseal"
+  },
+  "kurulum": {
+    "flatpak": "com.github.tchx84.Flatseal"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "ripgrep",
-    "cargo": "ripgrep",
-    "flatpak": null
+    "dnf": "ripgrep",
+    "pacman": "ripgrep",
+    "cargo": "ripgrep"
   },
   "komutlar": {
     "apt": "rg",
+    "dnf": "rg",
+    "pacman": "rg",
     "cargo": "rg"
   },
   "dagitimlar": [

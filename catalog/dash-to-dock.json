@@ -1,0 +1,30 @@
+{
+  "id": "dash-to-dock",
+  "ad": "dash-to-dock",
+  "aciklama": "GNOME uygulama çubuğunu sürekli görünen bir rıhtım yapar",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "gnome",
+    "rıhtım"
+  ],
+  "dil": "JavaScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ubuntu/dash-to-dock"
+  },
+  "kurulum": {
+    "apt": "gnome-shell-extension-dashtodock",
+    "dnf": "gnome-shell-extension-dash-to-dock"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora"
+  ],
+  "lisans": "GPL-2.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

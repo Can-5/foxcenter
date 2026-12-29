@@ -1,0 +1,33 @@
+{
+  "id": "ubuntu-drivers",
+  "ad": "ubuntu-drivers",
+  "aciklama": "Ubuntu'nun sürücü seçicisi. Kurunca: sudo ubuntu-drivers install",
+  "kategori": "suruculer",
+  "etiketler": [
+    "ekran kartı",
+    "nvidia"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "canonical/ubuntu-drivers-common"
+  },
+  "kurulum": {
+    "apt": "ubuntu-drivers-common"
+  },
+  "komutlar": {
+    "apt": "ubuntu-drivers"
+  },
+  "dagitimlar": [
+    "ubuntu"
+  ],
+  "donanim": [
+    "pci:10de:03"
+  ],
+  "lisans": "GPL-2.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

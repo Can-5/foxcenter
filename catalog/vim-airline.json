@@ -1,0 +1,28 @@
+{
+  "id": "vim-airline",
+  "ad": "vim-airline",
+  "aciklama": "Vim'e bilgi veren bir durum çubuğu ekler",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "vim",
+    "görünüm"
+  ],
+  "dil": "Vim Script",
+  "kaynak": {
+    "tur": "github",
+    "repo": "vim-airline/vim-airline"
+  },
+  "kurulum": {
+    "apt": "vim-airline"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

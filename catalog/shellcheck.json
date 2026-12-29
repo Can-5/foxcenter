@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "shellcheck",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "ShellCheck",
+    "pacman": "shellcheck"
   },
   "komutlar": {
-    "apt": "shellcheck"
+    "apt": "shellcheck",
+    "dnf": "shellcheck",
+    "pacman": "shellcheck"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "GPL-3.0-or-later",
   "guncelleme_tarihi": "2026-12-29",

@@ -1,0 +1,30 @@
+{
+  "id": "vscodium",
+  "ad": "vscodium",
+  "aciklama": "VS Code'un telemetrisiz derlemesi",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "editör",
+    "kod"
+  ],
+  "dil": "Shell",
+  "kaynak": {
+    "tur": "github",
+    "repo": "VSCodium/vscodium"
+  },
+  "kurulum": {
+    "flatpak": "com.vscodium.codium"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

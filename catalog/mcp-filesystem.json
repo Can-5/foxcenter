@@ -1,0 +1,33 @@
+{
+  "id": "mcp-filesystem",
+  "ad": "mcp-filesystem",
+  "aciklama": "Yapay zekaya yalnızca seçtiğiniz klasörlerde dosya erişimi verir",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "dosya",
+    "resmi"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "modelcontextprotocol/servers"
+  },
+  "kurulum": {
+    "npm": "@modelcontextprotocol/server-filesystem"
+  },
+  "komutlar": {
+    "npm": "mcp-server-filesystem"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2.6.0"
+  }
+}

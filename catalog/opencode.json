@@ -1,0 +1,35 @@
+{
+  "id": "opencode",
+  "ad": "opencode",
+  "aciklama": "Sağlayıcı seçebildiğiniz açık kaynak kodlama ajanı",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "kod",
+    "ajan"
+  ],
+  "dil": "Rust",
+  "kaynak": {
+    "tur": "github",
+    "repo": "anomalyco/opencode"
+  },
+  "kurulum": {
+    "pacman": "opencode",
+    "npm": "opencode-ai"
+  },
+  "komutlar": {
+    "pacman": "opencode",
+    "npm": "opencode"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "1.19.6"
+  }
+}

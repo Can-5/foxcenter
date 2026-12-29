@@ -1,22 +1,25 @@
-use crate::{Distro, Error, Method};
-use serde::Deserialize;
+use crate::{Distro, Error, Hardware, Method};
+use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, collections::BTreeSet, fmt, fs, path::Path};
 
 mod built_in {
     include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 }
 
-const CATEGORIES: [&str; 5] = [
-    "suruculer",
-    "gelistirici-araclari",
-    "yapay-zeka-araclari",
-    "mcp-sunuculari",
-    "eklentiler",
+/// A category's name in the files and on the screen, in the order they are shown.
+pub const CATEGORIES: [(&str, &str); 6] = [
+    ("gelistirici-araclari", "Geliştirici araçları"),
+    ("yapay-zeka-araclari", "Yapay zeka araçları"),
+    ("mcp-sunuculari", "MCP sunucuları"),
+    ("uygulamalar", "Uygulamalar"),
+    ("eklentiler", "Eklentiler"),
+    ("suruculer", "Sürücüler"),
 ];
-const DISTROS: [&str; 4] = ["debian", "ubuntu", "fedora", "arch"];
+
+pub type PerMethod = BTreeMap<Method, Option<String>>;
 
 /// One entry of the store. Field names are those of the JSON files.
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Item {
     pub id: String,
@@ -24,43 +27,42 @@ pub struct Item {
     pub aciklama: String,
     pub kategori: String,
     pub etiketler: Vec<String>,
-    /// The primary language, as GitHub reports it.
+    /// The primary language, as GitHub reports it, or corrected by hand.
     pub dil: String,
     pub kaynak: Source,
-    pub kurulum: Packages,
+    /// The package's name for each manager.
+    pub kurulum: PerMethod,
     /// The program's name when it is installed: Debian calls `fd` `fdfind`.
     #[serde(default)]
-    pub komutlar: Programs,
+    pub komutlar: PerMethod,
     pub dagitimlar: Vec<String>,
+    /// The devices a driver is for; see [`Hardware::has`].
+    #[serde(default)]
+    pub donanim: Vec<String>,
     pub lisans: String,
     pub guncelleme_tarihi: String,
     pub dogrulama: Verification,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+/// Where the project lives: `github` with `repo`, or `web` with `adres`.
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Source {
     pub tur: String,
-    pub repo: String,
+    pub repo: Option<String>,
+    pub adres: Option<String>,
 }
 
-#[derive(Debug, Clone, Default, Deserialize)]
-#[serde(deny_unknown_fields, default)]
-pub struct Packages {
-    pub apt: Option<String>,
-    pub cargo: Option<String>,
-    /// Accepted in files, not used before version 0.2.
-    pub flatpak: Option<String>,
+impl Source {
+    pub fn url(&self) -> String {
+        match (&self.repo, &self.adres) {
+            (Some(repo), _) => format!("https://github.com/{repo}"),
+            (None, address) => address.clone().unwrap_or_default(),
+        }
+    }
 }
 
-#[derive(Debug, Clone, Default, Deserialize)]
-#[serde(deny_unknown_fields, default)]
-pub struct Programs {
-    pub apt: Option<String>,
-    pub cargo: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Verification {
     pub imza: Option<String>,
@@ -69,19 +71,12 @@ pub struct Verification {
 
 impl Item {
     pub fn package(&self, method: Method) -> Option<&str> {
-        match method {
-            Method::Apt => self.kurulum.apt.as_deref(),
-            Method::Cargo => self.kurulum.cargo.as_deref(),
-        }
+        self.kurulum.get(&method)?.as_deref()
     }
 
-    /// What to type after installing with `method`.
-    pub fn program(&self, method: Method) -> &str {
-        let program = match method {
-            Method::Apt => &self.komutlar.apt,
-            Method::Cargo => &self.komutlar.cargo,
-        };
-        program.as_deref().unwrap_or(&self.id)
+    /// What to type after installing with `method`. Windowed programs, drivers and extensions have nothing to type.
+    pub fn program(&self, method: Method) -> Option<&str> {
+        self.komutlar.get(&method)?.as_deref()
     }
 
     pub fn methods(&self) -> impl Iterator<Item = Method> + '_ {
@@ -90,8 +85,28 @@ impl Item {
             .filter(|&method| self.package(method).is_some())
     }
 
+    /// The methods that can work on `distro`: another distribution's package manager is left out.
+    pub fn methods_on(&self, distro: &Distro) -> impl Iterator<Item = Method> + '_ {
+        let own = distro.manager();
+        let foreign =
+            move |method| matches!(method, Method::Apt | Method::Dnf | Method::Pacman) && own != Some(method);
+        self.methods().filter(move |&method| !foreign(method))
+    }
+
     pub fn supports(&self, distro: &Distro) -> bool {
         self.dagitimlar.contains(&distro.family)
+    }
+
+    pub fn category_name(&self) -> &'static str {
+        CATEGORIES
+            .iter()
+            .find(|(id, _)| *id == self.kategori)
+            .map_or("", |(_, name)| name)
+    }
+
+    /// Whether this driver is for a device that this computer has.
+    pub fn fits(&self, hardware: &Hardware) -> bool {
+        self.donanim.iter().any(|pattern| hardware.has(pattern))
     }
 
     /// Everything wrong with the values, so that a contributor can fix it in one go.
@@ -127,39 +142,62 @@ impl Item {
             );
         }
         check(
-            CATEGORIES.contains(&self.kategori.as_str()),
+            !self.category_name().is_empty(),
             format!(
                 "kategori: \"{}\" bilinmiyor. Seçenekler: {}",
                 clean(&self.kategori),
-                CATEGORIES.join(", ")
+                CATEGORIES.map(|(id, _)| id).join(", ")
             ),
         );
+        match (self.kaynak.tur.as_str(), &self.kaynak.repo, &self.kaynak.adres) {
+            ("github", Some(repo), None) => check(
+                is_repo(repo),
+                "kaynak.repo: \"sahip/depo\" biçiminde olmalı".into(),
+            ),
+            ("web", None, Some(address)) => check(
+                is_address(address),
+                "kaynak.adres: https:// ile başlayan düz bir adres olmalı".into(),
+            ),
+            _ => check(
+                false,
+                "kaynak: tur \"github\" ise yalnızca repo, \"web\" ise yalnızca adres yazılır".into(),
+            ),
+        }
         check(
-            self.kaynak.tur == "github",
-            "kaynak.tur: yalnızca \"github\" destekleniyor".into(),
+            self.methods().next().is_some(),
+            "kurulum: en az bir paket yöneticisi gerekli".into(),
         );
-        check(
-            is_repo(&self.kaynak.repo),
-            "kaynak.repo: \"sahip/depo\" biçiminde olmalı".into(),
-        );
-        let kurulum = &self.kurulum;
-        check(
-            kurulum.apt.is_some() || kurulum.cargo.is_some(),
-            "kurulum: apt veya cargo paketlerinden en az biri gerekli".into(),
-        );
-        for (field, name) in [("apt", &kurulum.apt), ("cargo", &kurulum.cargo)]
-            .into_iter()
-            .filter_map(|(f, n)| Some((f, n.as_ref()?)))
-        {
+        for method in self.methods() {
+            let package = self.package(method).unwrap_or_default();
             check(
-                is_package(name),
-                format!("kurulum.{field}: \"{}\" geçerli bir paket adı değil", clean(name)),
+                method.accepts(package),
+                format!(
+                    "kurulum.{method}: \"{}\" geçerli bir paket adı değil",
+                    clean(package)
+                ),
             );
         }
-        for name in [&self.komutlar.apt, &self.komutlar.cargo].into_iter().flatten() {
+        for (method, program) in &self.komutlar {
+            let Some(program) = program else { continue };
             check(
-                is_package(name),
-                format!("komutlar: \"{}\" geçerli bir komut adı değil", clean(name)),
+                Method::Apt.accepts(program),
+                format!(
+                    "komutlar.{method}: \"{}\" geçerli bir komut adı değil",
+                    clean(program)
+                ),
+            );
+            check(
+                self.package(*method).is_some(),
+                format!("komutlar.{method}: kurulumda bu yöntem yok"),
+            );
+        }
+        for pattern in &self.donanim {
+            check(
+                Hardware::is_pattern(pattern),
+                format!(
+                    "donanim: \"{}\" pci:SATICI:SINIF veya cpu:SATICI biçiminde olmalı",
+                    clean(pattern)
+                ),
             );
         }
         check(
@@ -168,11 +206,11 @@ impl Item {
         );
         for name in &self.dagitimlar {
             check(
-                DISTROS.contains(&name.as_str()),
+                Distro::FAMILIES.contains(&name.as_str()),
                 format!(
                     "dagitimlar: \"{}\" bilinmiyor. Seçenekler: {}",
                     clean(name),
-                    DISTROS.join(", ")
+                    Distro::FAMILIES.join(", ")
                 ),
             );
         }
@@ -186,12 +224,23 @@ impl Item {
                 "dogrulama.surum_sabit: 1.2.3 biçiminde tam sürüm olmalı".into(),
             ),
             None => check(
-                kurulum.cargo.is_none(),
-                "dogrulama.surum_sabit: cargo ile kurulan öğede sürüm sabitlemek zorunlu".into(),
+                !self.methods().any(Method::is_pinned),
+                "dogrulama.surum_sabit: cargo, npm ve pipx ile kurulan öğede sürüm sabitlemek zorunlu".into(),
             ),
         }
         found
     }
+}
+
+/// What to show. Empty fields let everything through.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Filter {
+    /// Primary languages; any of them is enough.
+    pub languages: Vec<String>,
+    /// A category's name in the files.
+    pub category: Option<String>,
+    /// Words that all have to appear in the name, description or tags.
+    pub search: String,
 }
 
 /// A file that cannot be used, and why.
@@ -216,6 +265,14 @@ pub struct Catalog {
 }
 
 impl Catalog {
+    /// Items as the signed update carries them.
+    pub(crate) fn from_items(items: Vec<serde_json::Value>) -> Result<Self, Vec<CatalogProblem>> {
+        Self::from_files(items.into_iter().map(|item| {
+            let id = item["id"].as_str().unwrap_or("?").to_owned();
+            (format!("{id}.json"), item.to_string())
+        }))
+    }
+
     /// The catalog this program was built with. A test keeps it free of problems.
     pub fn built_in() -> Result<Self, Vec<CatalogProblem>> {
         Self::from_files(
@@ -275,6 +332,13 @@ impl Catalog {
             }
         }
         items.sort_by(|a: &Item, b| a.id.cmp(&b.id));
+        if let Some(twice) = items.windows(2).find(|pair| pair[0].id == pair[1].id) {
+            let reasons = vec!["aynı id iki kez var".into()];
+            problems.push(CatalogProblem {
+                file: format!("{}.json", twice[0].id),
+                reasons,
+            });
+        }
         problems.sort_by(|a, b| a.file.cmp(&b.file));
         if problems.is_empty() {
             Ok(Self { items })
@@ -295,12 +359,27 @@ impl Catalog {
             .ok_or_else(|| Error::UnknownItem(clean(&id)))
     }
 
-    /// Items whose primary language is one of `languages`. No language means every item.
-    pub fn in_languages(&self, languages: &[String]) -> Vec<&Item> {
-        let wanted: BTreeSet<String> = languages.iter().map(|name| language_key(name)).collect();
+    pub fn find(&self, filter: &Filter) -> Vec<&Item> {
+        let languages: BTreeSet<String> = filter.languages.iter().map(|name| language_key(name)).collect();
+        let words: Vec<String> = filter.search.split_whitespace().map(fold).collect();
         self.items
             .iter()
-            .filter(|item| wanted.is_empty() || wanted.contains(&language_key(&item.dil)))
+            .filter(|item| languages.is_empty() || languages.contains(&language_key(&item.dil)))
+            .filter(|item| {
+                filter
+                    .category
+                    .as_ref()
+                    .is_none_or(|category| *category == item.kategori)
+            })
+            .filter(|item| {
+                let text = fold(&format!(
+                    "{} {} {}",
+                    item.id,
+                    item.aciklama,
+                    item.etiketler.join(" ")
+                ));
+                words.iter().all(|word| text.contains(word))
+            })
             .collect()
     }
 
@@ -325,25 +404,40 @@ fn language_key(name: &str) -> String {
     }
 }
 
-/// Lowercase letters, digits and inner hyphens. No leading hyphen, so it can never be read as an option; no
-/// trailing one, which apt reads as "remove"; no dot, which apt may read as a pattern.
-fn is_name(text: &str) -> bool {
-    let inner = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
-    !text.is_empty()
-        && text.len() <= 64
-        && text.chars().all(inner)
-        && !text.starts_with('-')
-        && !text.ends_with('-')
+/// Lowercase without Turkish dots, so that "gorsel" finds "Görsel" and "ISTATISTIK" finds "istatistik".
+pub fn fold(text: &str) -> String {
+    let plain = |c: char| match c {
+        'ı' | 'İ' | 'I' => 'i',
+        'ğ' | 'Ğ' => 'g',
+        'ü' | 'Ü' => 'u',
+        'ş' | 'Ş' => 's',
+        'ö' | 'Ö' => 'o',
+        'ç' | 'Ç' => 'c',
+        other => other,
+    };
+    text.chars().map(plain).flat_map(char::to_lowercase).collect()
 }
 
-/// A package name may also hold an underscore, as crates do.
-pub(crate) fn is_package(text: &str) -> bool {
-    is_name(&text.replace('_', "a"))
+/// An item's name: lowercase letters, digits and inner hyphens.
+fn is_name(text: &str) -> bool {
+    let good = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
+    let edge = |c: Option<char>| c.is_some_and(|c| c != '-');
+    text.len() <= 64 && text.chars().all(good) && edge(text.chars().next()) && edge(text.chars().last())
+}
+
+fn is_address(text: &str) -> bool {
+    text.strip_prefix("https://").is_some_and(|rest| {
+        rest.len() < 200
+            && rest.starts_with(|c: char| c.is_ascii_alphanumeric())
+            && rest
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || "-_./".contains(c))
+    })
 }
 
 fn is_version(text: &str) -> bool {
     let parts: Vec<_> = text.split('.').collect();
-    parts.len() == 3
+    (2..=4).contains(&parts.len())
         && parts
             .iter()
             .all(|part| !part.is_empty() && part.chars().all(|c| c.is_ascii_digit()))
@@ -406,6 +500,11 @@ fn explain(error: &serde_json::Error) -> String {
         format!("zorunlu alan eksik: {quoted}")
     } else if text.starts_with("unknown field") {
         format!("bilinmeyen alan: {quoted}")
+    } else if text.starts_with("unknown variant") {
+        format!(
+            "bilinmeyen değer: {quoted}. Seçenekler: {}",
+            Method::ALL.map(Method::name).join(", ")
+        )
     } else if text.starts_with("duplicate field") {
         format!("alan iki kez yazılmış: {quoted}")
     } else if let Some((got, wanted)) = text

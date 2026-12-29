@@ -1,0 +1,37 @@
+{
+  "id": "git",
+  "ad": "git",
+  "aciklama": "Dosyaların sürümlerini tutar, ekip çalışmasının temeli",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "git",
+    "sürüm"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "git/git"
+  },
+  "kurulum": {
+    "apt": "git",
+    "dnf": "git",
+    "pacman": "git"
+  },
+  "komutlar": {
+    "apt": "git",
+    "dnf": "git",
+    "pacman": "git"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-2.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

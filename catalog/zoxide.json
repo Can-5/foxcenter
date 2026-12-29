@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "zoxide",
-    "cargo": "zoxide",
-    "flatpak": null
+    "dnf": "zoxide",
+    "pacman": "zoxide",
+    "cargo": "zoxide"
   },
   "komutlar": {
     "apt": "zoxide",
+    "dnf": "zoxide",
+    "pacman": "zoxide",
     "cargo": "zoxide"
   },
   "dagitimlar": [

@@ -1,0 +1,32 @@
+{
+  "id": "nvidia",
+  "ad": "nvidia",
+  "aciklama": "NVIDIA ekran kartı sürücüsü. Debian'da non-free deposu açık olmalı",
+  "kategori": "suruculer",
+  "etiketler": [
+    "ekran kartı",
+    "nvidia"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "NVIDIA/open-gpu-kernel-modules"
+  },
+  "kurulum": {
+    "apt": "nvidia-driver",
+    "pacman": "nvidia-open"
+  },
+  "dagitimlar": [
+    "debian",
+    "arch"
+  ],
+  "donanim": [
+    "pci:10de:03"
+  ],
+  "lisans": "LicenseRef-NVIDIA",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

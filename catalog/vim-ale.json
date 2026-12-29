@@ -1,0 +1,32 @@
+{
+  "id": "vim-ale",
+  "ad": "vim-ale",
+  "aciklama": "Yazarken kod hatalarını Vim'de gösterir",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "vim",
+    "denetim"
+  ],
+  "dil": "Vim Script",
+  "kaynak": {
+    "tur": "github",
+    "repo": "dense-analysis/ale"
+  },
+  "kurulum": {
+    "apt": "vim-ale",
+    "dnf": "vim-ale",
+    "pacman": "vim-ale"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "BSD-2-Clause",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

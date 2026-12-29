@@ -14,11 +14,12 @@
   },
   "kurulum": {
     "apt": "procs",
-    "cargo": "procs",
-    "flatpak": null
+    "pacman": "procs",
+    "cargo": "procs"
   },
   "komutlar": {
     "apt": "procs",
+    "pacman": "procs",
     "cargo": "procs"
   },
   "dagitimlar": [

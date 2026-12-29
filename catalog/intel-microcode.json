@@ -1,0 +1,35 @@
+{
+  "id": "intel-microcode",
+  "ad": "intel-microcode",
+  "aciklama": "Intel işlemciler için güvenlik ve hata düzeltmeleri. Debian'da non-free-firmware deposu ister",
+  "kategori": "suruculer",
+  "etiketler": [
+    "işlemci",
+    "intel"
+  ],
+  "dil": "Veri",
+  "kaynak": {
+    "tur": "github",
+    "repo": "intel/Intel-Linux-Processor-Microcode-Data-Files"
+  },
+  "kurulum": {
+    "apt": "intel-microcode",
+    "dnf": "microcode_ctl",
+    "pacman": "intel-ucode"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "donanim": [
+    "cpu:GenuineIntel"
+  ],
+  "lisans": "LicenseRef-Intel",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

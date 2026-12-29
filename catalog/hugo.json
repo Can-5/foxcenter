@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "hugo",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "hugo",
+    "pacman": "hugo"
   },
   "komutlar": {
-    "apt": "hugo"
+    "apt": "hugo",
+    "dnf": "hugo",
+    "pacman": "hugo"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "Apache-2.0",
   "guncelleme_tarihi": "2026-12-29",

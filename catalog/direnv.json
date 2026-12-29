@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "direnv",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "direnv",
+    "pacman": "direnv"
   },
   "komutlar": {
-    "apt": "direnv"
+    "apt": "direnv",
+    "dnf": "direnv",
+    "pacman": "direnv"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",

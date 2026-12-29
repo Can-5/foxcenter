@@ -2,9 +2,10 @@
 Type=Application
 Name=FoxCenter
 GenericName=Uygulama mağazası
-Comment=Geliştirici araçlarını dile göre bulun, onayınızla kurun ve geri alın
-Exec=foxcenter
+Comment=Uygulamaları bulun, komutu görüp onaylayarak kurun ve geri alın
+Exec=foxcenter-gui
 Icon=io.github.can5.foxcenter
-Terminal=true
-Categories=System;PackageManager;ConsoleOnly;
-Keywords=mağaza;kurulum;paket;apt;cargo;
+Terminal=false
+StartupNotify=true
+Categories=System;PackageManager;GTK;
+Keywords=mağaza;kurulum;paket;apt;dnf;pacman;flatpak;cargo;

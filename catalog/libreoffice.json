@@ -1,0 +1,30 @@
+{
+  "id": "libreoffice",
+  "ad": "libreoffice",
+  "aciklama": "Yazı, tablo ve sunu için ofis paketi",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "ofis",
+    "belge"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "LibreOffice/core"
+  },
+  "kurulum": {
+    "flatpak": "org.libreoffice.LibreOffice"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "MPL-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

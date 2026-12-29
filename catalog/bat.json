@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "bat",
-    "cargo": "bat",
-    "flatpak": null
+    "dnf": "bat",
+    "pacman": "bat",
+    "cargo": "bat"
   },
   "komutlar": {
     "apt": "batcat",
+    "dnf": "bat",
+    "pacman": "bat",
     "cargo": "bat"
   },
   "dagitimlar": [

@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "hyperfine",
-    "cargo": "hyperfine",
-    "flatpak": null
+    "dnf": "hyperfine",
+    "pacman": "hyperfine",
+    "cargo": "hyperfine"
   },
   "komutlar": {
     "apt": "hyperfine",
+    "dnf": "hyperfine",
+    "pacman": "hyperfine",
     "cargo": "hyperfine"
   },
   "dagitimlar": [

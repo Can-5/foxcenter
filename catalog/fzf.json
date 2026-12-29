@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "fzf",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "fzf",
+    "pacman": "fzf"
   },
   "komutlar": {
-    "apt": "fzf"
+    "apt": "fzf",
+    "dnf": "fzf",
+    "pacman": "fzf"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",

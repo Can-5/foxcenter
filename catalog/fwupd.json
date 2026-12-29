@@ -1,0 +1,40 @@
+{
+  "id": "fwupd",
+  "ad": "fwupd",
+  "aciklama": "BIOS ve aygıt yazılımlarını üreticinin imzalı dosyalarıyla günceller",
+  "kategori": "suruculer",
+  "etiketler": [
+    "donanım yazılımı",
+    "bios"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "fwupd/fwupd"
+  },
+  "kurulum": {
+    "apt": "fwupd",
+    "dnf": "fwupd",
+    "pacman": "fwupd"
+  },
+  "komutlar": {
+    "apt": "fwupdmgr",
+    "dnf": "fwupdmgr",
+    "pacman": "fwupdmgr"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "donanim": [
+    "pci:*:*"
+  ],
+  "lisans": "LGPL-2.1-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

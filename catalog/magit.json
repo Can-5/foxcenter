@@ -1,0 +1,30 @@
+{
+  "id": "magit",
+  "ad": "magit",
+  "aciklama": "Emacs içinde eksiksiz git arayüzü",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "emacs",
+    "git"
+  ],
+  "dil": "Emacs Lisp",
+  "kaynak": {
+    "tur": "github",
+    "repo": "magit/magit"
+  },
+  "kurulum": {
+    "apt": "elpa-magit",
+    "dnf": "emacs-magit"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

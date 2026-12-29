@@ -1,0 +1,34 @@
+{
+  "id": "pyenv",
+  "ad": "pyenv",
+  "aciklama": "Birden çok Python sürümünü yan yana yönetir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "python",
+    "sürüm"
+  ],
+  "dil": "Shell",
+  "kaynak": {
+    "tur": "github",
+    "repo": "pyenv/pyenv"
+  },
+  "kurulum": {
+    "apt": "pyenv",
+    "pacman": "pyenv"
+  },
+  "komutlar": {
+    "apt": "pyenv",
+    "pacman": "pyenv"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

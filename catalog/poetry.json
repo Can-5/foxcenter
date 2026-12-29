@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "python3-poetry",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "poetry",
+    "pacman": "python-poetry"
   },
   "komutlar": {
-    "apt": "poetry"
+    "apt": "poetry",
+    "dnf": "poetry",
+    "pacman": "poetry"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",

@@ -1,0 +1,37 @@
+{
+  "id": "neovim",
+  "ad": "neovim",
+  "aciklama": "Eklentilerle genişleyen, klavyeyle kullanılan metin editörü",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "editör",
+    "terminal"
+  ],
+  "dil": "Vim Script",
+  "kaynak": {
+    "tur": "github",
+    "repo": "neovim/neovim"
+  },
+  "kurulum": {
+    "apt": "neovim",
+    "dnf": "neovim",
+    "pacman": "neovim"
+  },
+  "komutlar": {
+    "apt": "nvim",
+    "dnf": "nvim",
+    "pacman": "nvim"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

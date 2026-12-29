@@ -1,0 +1,37 @@
+{
+  "id": "docker",
+  "ad": "docker",
+  "aciklama": "Uygulamaları kapsayıcılarda çalıştırır",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "kapsayıcı",
+    "sunucu"
+  ],
+  "dil": "Go",
+  "kaynak": {
+    "tur": "github",
+    "repo": "moby/moby"
+  },
+  "kurulum": {
+    "apt": "docker.io",
+    "dnf": "moby-engine",
+    "pacman": "docker"
+  },
+  "komutlar": {
+    "apt": "docker",
+    "dnf": "docker",
+    "pacman": "docker"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

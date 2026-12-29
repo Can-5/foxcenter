@@ -1,0 +1,30 @@
+{
+  "id": "gimp",
+  "ad": "gimp",
+  "aciklama": "Fotoğraf ve görsel düzenler",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "görsel",
+    "fotoğraf"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "GNOME/gimp"
+  },
+  "kurulum": {
+    "flatpak": "org.gimp.GIMP"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "obs-studio",
+  "ad": "obs-studio",
+  "aciklama": "Ekranı kaydeder ve canlı yayın yapar",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "video",
+    "yayın"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "github",
+    "repo": "obsproject/obs-studio"
+  },
+  "kurulum": {
+    "flatpak": "com.obsproject.Studio"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-2.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

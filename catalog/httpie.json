@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "httpie",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "httpie",
+    "pacman": "httpie"
   },
   "komutlar": {
-    "apt": "http"
+    "apt": "http",
+    "dnf": "http",
+    "pacman": "http"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "BSD-3-Clause",
   "guncelleme_tarihi": "2026-12-29",

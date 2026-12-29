@@ -1,0 +1,30 @@
+{
+  "id": "newelle",
+  "ad": "newelle",
+  "aciklama": "GNOME için yapay zeka yardımcısı",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "sohbet",
+    "masaüstü"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "qwersyk/Newelle"
+  },
+  "kurulum": {
+    "flatpak": "io.github.qwersyk.Newelle"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

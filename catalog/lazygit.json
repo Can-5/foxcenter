@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "lazygit",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "lazygit",
+    "pacman": "lazygit"
   },
   "komutlar": {
-    "apt": "lazygit"
+    "apt": "lazygit",
+    "dnf": "lazygit",
+    "pacman": "lazygit"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",

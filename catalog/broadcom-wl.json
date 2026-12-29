@@ -1,0 +1,33 @@
+{
+  "id": "broadcom-wl",
+  "ad": "broadcom-wl",
+  "aciklama": "Broadcom kablosuz kartları için sürücü. Debian'da non-free deposu ister",
+  "kategori": "suruculer",
+  "etiketler": [
+    "kablosuz",
+    "broadcom"
+  ],
+  "dil": "C",
+  "kaynak": {
+    "tur": "web",
+    "adres": "https://www.broadcom.com/support/download-search"
+  },
+  "kurulum": {
+    "apt": "broadcom-sta-dkms",
+    "pacman": "broadcom-wl-dkms"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "arch"
+  ],
+  "donanim": [
+    "pci:14e4:0280"
+  ],
+  "lisans": "LicenseRef-Broadcom",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

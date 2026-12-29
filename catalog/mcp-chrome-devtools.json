@@ -1,0 +1,33 @@
+{
+  "id": "mcp-chrome-devtools",
+  "ad": "mcp-chrome-devtools",
+  "aciklama": "Chrome geliştirici araçlarını yapay zekaya açar",
+  "kategori": "mcp-sunuculari",
+  "etiketler": [
+    "tarayıcı",
+    "hata ayıklama"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "ChromeDevTools/chrome-devtools-mcp"
+  },
+  "kurulum": {
+    "npm": "chrome-devtools-mcp"
+  },
+  "komutlar": {
+    "npm": "chrome-devtools-mcp"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "Apache-2.0",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "1.17.0"
+  }
+}

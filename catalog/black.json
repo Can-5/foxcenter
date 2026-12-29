@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "black",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "black",
+    "pacman": "python-black"
   },
   "komutlar": {
-    "apt": "black"
+    "apt": "black",
+    "dnf": "black",
+    "pacman": "black"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",

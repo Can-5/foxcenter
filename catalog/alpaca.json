@@ -1,0 +1,30 @@
+{
+  "id": "alpaca",
+  "ad": "alpaca",
+  "aciklama": "Ollama modelleri için sade sohbet penceresi",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "yerel",
+    "sohbet"
+  ],
+  "dil": "Python",
+  "kaynak": {
+    "tur": "github",
+    "repo": "Jeffser/Alpaca"
+  },
+  "kurulum": {
+    "flatpak": "com.jeffser.Alpaca"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-or-later",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

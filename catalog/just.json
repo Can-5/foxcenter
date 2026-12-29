@@ -14,11 +14,14 @@
   },
   "kurulum": {
     "apt": "just",
-    "cargo": "just",
-    "flatpak": null
+    "dnf": "just",
+    "pacman": "just",
+    "cargo": "just"
   },
   "komutlar": {
     "apt": "just",
+    "dnf": "just",
+    "pacman": "just",
     "cargo": "just"
   },
   "dagitimlar": [

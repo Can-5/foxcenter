@@ -1,0 +1,33 @@
+{
+  "id": "claude-code",
+  "ad": "claude-code",
+  "aciklama": "Terminalde çalışan kodlama ajanı, Anthropic hesabı ister",
+  "kategori": "yapay-zeka-araclari",
+  "etiketler": [
+    "kod",
+    "ajan"
+  ],
+  "dil": "TypeScript",
+  "kaynak": {
+    "tur": "github",
+    "repo": "anthropics/claude-code"
+  },
+  "kurulum": {
+    "npm": "@anthropic-ai/claude-code"
+  },
+  "komutlar": {
+    "npm": "claude"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "LicenseRef-Anthropic",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": "2.1.358"
+  }
+}

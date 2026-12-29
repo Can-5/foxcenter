@@ -14,11 +14,12 @@
   },
   "kurulum": {
     "apt": "starship",
-    "cargo": "starship",
-    "flatpak": null
+    "pacman": "starship",
+    "cargo": "starship"
   },
   "komutlar": {
     "apt": "starship",
+    "pacman": "starship",
     "cargo": "starship"
   },
   "dagitimlar": [

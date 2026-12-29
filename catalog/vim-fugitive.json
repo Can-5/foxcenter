@@ -1,0 +1,30 @@
+{
+  "id": "vim-fugitive",
+  "ad": "vim-fugitive",
+  "aciklama": "Git komutlarını Vim içinden çalıştırır",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "vim",
+    "git"
+  ],
+  "dil": "Vim Script",
+  "kaynak": {
+    "tur": "github",
+    "repo": "tpope/vim-fugitive"
+  },
+  "kurulum": {
+    "apt": "vim-fugitive",
+    "dnf": "vim-fugitive"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora"
+  ],
+  "lisans": "Vim",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

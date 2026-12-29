@@ -1,0 +1,27 @@
+{
+  "id": "nvm",
+  "ad": "nvm",
+  "aciklama": "Node.js sürümlerini kabuktan yönetir",
+  "kategori": "gelistirici-araclari",
+  "etiketler": [
+    "node",
+    "sürüm"
+  ],
+  "dil": "Shell",
+  "kaynak": {
+    "tur": "github",
+    "repo": "nvm-sh/nvm"
+  },
+  "kurulum": {
+    "pacman": "nvm"
+  },
+  "dagitimlar": [
+    "arch"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

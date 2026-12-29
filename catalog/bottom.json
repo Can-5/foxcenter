@@ -14,11 +14,12 @@
   },
   "kurulum": {
     "apt": "btm",
-    "cargo": "bottom",
-    "flatpak": null
+    "pacman": "bottom",
+    "cargo": "bottom"
   },
   "komutlar": {
     "apt": "btm",
+    "pacman": "btm",
     "cargo": "btm"
   },
   "dagitimlar": [

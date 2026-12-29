@@ -1,0 +1,30 @@
+{
+  "id": "telegram",
+  "ad": "telegram",
+  "aciklama": "Telegram masaüstü istemcisi",
+  "kategori": "uygulamalar",
+  "etiketler": [
+    "mesaj",
+    "sohbet"
+  ],
+  "dil": "C++",
+  "kaynak": {
+    "tur": "github",
+    "repo": "telegramdesktop/tdesktop"
+  },
+  "kurulum": {
+    "flatpak": "org.telegram.desktop"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora",
+    "arch"
+  ],
+  "lisans": "GPL-3.0-only",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

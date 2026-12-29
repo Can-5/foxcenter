@@ -1,0 +1,30 @@
+{
+  "id": "vim-gitgutter",
+  "ad": "vim-gitgutter",
+  "aciklama": "Değişen satırları Vim'in kenarında işaretler",
+  "kategori": "eklentiler",
+  "etiketler": [
+    "vim",
+    "git"
+  ],
+  "dil": "Vim Script",
+  "kaynak": {
+    "tur": "github",
+    "repo": "airblade/vim-gitgutter"
+  },
+  "kurulum": {
+    "apt": "vim-gitgutter",
+    "dnf": "vim-gitgutter"
+  },
+  "dagitimlar": [
+    "debian",
+    "ubuntu",
+    "fedora"
+  ],
+  "lisans": "MIT",
+  "guncelleme_tarihi": "2026-12-30",
+  "dogrulama": {
+    "imza": null,
+    "surum_sabit": null
+  }
+}

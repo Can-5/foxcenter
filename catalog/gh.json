@@ -14,15 +14,19 @@
   },
   "kurulum": {
     "apt": "gh",
-    "cargo": null,
-    "flatpak": null
+    "dnf": "gh",
+    "pacman": "github-cli"
   },
   "komutlar": {
-    "apt": "gh"
+    "apt": "gh",
+    "dnf": "gh",
+    "pacman": "gh"
   },
   "dagitimlar": [
     "debian",
-    "ubuntu"
+    "ubuntu",
+    "fedora",
+    "arch"
   ],
   "lisans": "MIT",
   "guncelleme_tarihi": "2026-12-29",
