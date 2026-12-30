@@ -32,7 +32,7 @@ code, .uc, .komutlar dt { font-family: JetBrains, ui-monospace, monospace; font-
 
 .ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-block: 1.25rem; }
 .marka { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.2rem; color: inherit; text-decoration: none; letter-spacing: -.02em; }
-.ust nav { display: flex; gap: clamp(.9rem, 3vw, 2rem); }
+.ust nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: clamp(.9rem, 3vw, 2rem); }
 .ust nav a { color: inherit; text-decoration: none; padding-block: .5rem; }
 .ust nav a:hover { text-decoration: underline; text-decoration-color: var(--tilki); text-decoration-thickness: 2px; }
 
@@ -60,7 +60,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ogeler span { display: block; color: var(--sis); font-size: .95rem; }
 
 .plan { position: relative; }
-.tilki { position: absolute; right: 1.75rem; top: -112px; z-index: 0; }
+.tilki { position: absolute; right: 1.75rem; top: -112px; z-index: 0; overflow: visible; }
+.tilki[data-hal=dikkat] { translate: 0 -14px; }
+.tilki[data-hal=saklandi] { translate: 0 52px; }
 .uc { position: relative; z-index: 1; background: var(--gece); color: #dce7f2; border-radius: 10px 10px 0 0; padding: 1.5rem clamp(1rem, 3vw, 1.75rem) .75rem; min-height: 23rem; font-size: .875rem; line-height: 1.65; overflow-wrap: anywhere; }
 .uc:focus { outline: none; }
 .uc .baslik { color: #ff9a5c; font-weight: 700; }
@@ -81,12 +83,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .iki > div:first-child { display: grid; gap: 1.1rem; }
 .pencere { padding-top: var(--bosluk); display: grid; gap: 2rem; }
 .pencere h2 { max-width: 24ch; }
+.pencere { perspective: 90rem; }
 .pencere img { width: 100%; height: auto; border-radius: 18px; border: 1.5px solid var(--golge); }
 .pencere .iki { margin-top: 1rem; }
 .moduller { display: grid; gap: 1.1rem; }
 .moduller dt { font-weight: 750; }
 .moduller dd { color: var(--sis); }
-.guvenlik { margin-top: var(--bosluk); padding-block: var(--bosluk); background: var(--buz); }
+.guvenlik { position: relative; margin-top: var(--bosluk); padding-block: var(--bosluk); background: var(--buz); }
 .adimlar { display: grid; gap: 1.35rem; padding-left: 1.5rem; }
 .adimlar li { padding-left: .5rem; }
 .adimlar li::marker { font-weight: 800; color: var(--pas); }
@@ -97,12 +100,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .deneme p { max-width: 34rem; }
 .komutlar div { padding-block: .8rem; border-bottom: 1px solid var(--golge); }
 .komutlar div:first-child { padding-top: 0; }
-.komutlar dt { font-weight: 650; font-size: .95rem; overflow-wrap: anywhere; }
+.komutlar dt { width: fit-content; font-weight: 650; font-size: .95rem; overflow-wrap: anywhere; }
 .komutlar dd { color: var(--sis); }
 
-.indir { background: var(--gece); color: #dce7f2; padding-block: var(--bosluk); }
+.indir { position: relative; background: var(--gece); color: #dce7f2; padding-block: var(--bosluk); }
 .indir h2, .indir h3 { color: #fff; }
-.indir .sar { display: grid; gap: 1.1rem; }
+.indir .sar { position: relative; display: grid; gap: 1.1rem; }
 .indir p { max-width: 44rem; }
 .indir p a { color: #ffa36b; }
 .paketler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 7vw, 6rem); margin-block: 1.75rem; }
@@ -115,13 +118,70 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 2.25rem; }
 .alt a + a { margin-left: 1.25rem; }
 
+.kar { position: absolute; inset: 0; width: 100%; height: 100%; color: #46557c; pointer-events: none; }
+.kar-ust { height: 46rem; z-index: -1; color: var(--golge); mask-image: linear-gradient(#000 60%, transparent); }
+#hareket { background: none; border: 0; border-radius: 4px; padding: .5rem 0; color: var(--sis); text-decoration: underline; text-decoration-color: var(--golge); text-underline-offset: .2em; }
+#hareket:hover { color: var(--gece); }
+.iz { position: absolute; inset: 1.1rem 0 auto; height: 2.6rem; display: flex; justify-content: space-between; }
+.iz svg { width: 1.35rem; height: 1.35rem; fill: var(--golge); }
+.iz svg:nth-child(even) { margin-top: 1.2rem; }
+
+/* Movement. Without the class the page stands still and shows everything. */
+.hareketli .dugme, .hareketli button { transition: background-color .15s, border-color .15s, scale .12s; }
+.hareketli :is(.dugme, .yanit button, .kopya button):active { scale: .96; }
+.hareketli .tilki { transition: translate .45s cubic-bezier(.3, 1.5, .5, 1); animation: cik .8s .35s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.hareketli .tilki .gozler { translate: var(--bx, 0) var(--by, 0); transition: translate .12s linear; }
+.hareketli .tilki .goz { transform-box: fill-box; transform-origin: center; animation: kirp 5.2s 2s infinite; }
+.hareketli .tilki .kulak { transform-box: view-box; }
+.hareketli .tilki .sol { transform-origin: 38px 52px; animation: kulak 7s 3s infinite; }
+.hareketli .tilki .sag { transform-origin: 90px 52px; animation: kulak 9s 5s infinite reverse; }
+.hareketli .tilki[data-hal=sevindi] .govde { transform-origin: 64px 110px; animation: zipla .95s cubic-bezier(.3, 0, .4, 1); }
+@keyframes cik { from { transform: translateY(125px); } }
+@keyframes kirp { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes kulak { 0%, 90%, 94%, 98%, 100% { transform: none; } 92%, 96% { transform: rotate(-7deg); } }
+@keyframes zipla { 0%, 100% { transform: none; } 12% { transform: scale(1.06, .9); } 38% { transform: translateY(-38px) rotate(-7deg); } 62% { transform: scale(1.06, .92); } 80% { transform: translateY(-14px) rotate(5deg); } }
+
+/* The plan is in the page at once; only its look is written line by line. */
+.hareketli .uc > p:first-child { width: fit-content; animation: yaz .45s steps(22) backwards; }
+.hareketli .uc dl div, .hareketli .uc > p:not(:first-child) { animation: satir .22s backwards; }
+.hareketli .uc > p:nth-child(2):not(:first-child) { animation-delay: .5s; }
+.hareketli .uc dl div { animation-delay: .6s; }
+.hareketli .uc dl div:nth-child(2) { animation-delay: .7s; }
+.hareketli .uc dl div:nth-child(3) { animation-delay: .8s; }
+.hareketli .uc dl div:nth-child(n + 4) { animation-delay: .9s; }
+.hareketli .uc > dl + p:not(:first-child) { animation-delay: 1s; }
+.uc .cubuk { height: .5rem; margin-block: .6rem; border-radius: 3px; background: linear-gradient(var(--tilki) 0 0) no-repeat #33405f; background-size: 0 100%; animation: dol 1s cubic-bezier(.3, .1, .2, 1) forwards !important; }
+@keyframes yaz { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes satir { from { opacity: 0; } }
+@keyframes dol { to { background-size: 100% 100%; } }
+
+.hareketli .ogeler li { animation: diz .28s cubic-bezier(.2, .8, .3, 1) backwards; }
+.hareketli .ogeler li:nth-child(2) { animation-delay: .03s; }
+.hareketli .ogeler li:nth-child(3) { animation-delay: .06s; }
+.hareketli .ogeler li:nth-child(4) { animation-delay: .09s; }
+.hareketli .ogeler li:nth-child(n + 5) { animation-delay: .12s; }
+@keyframes diz { from { opacity: 0; transform: translateX(-14px); } }
+
+.hareketli .pencere img { transform-origin: 50% 0; transform: rotateX(calc((1 - var(--acilis, 1)) * 16deg)) scale(calc(.9 + var(--acilis, 1) * .1)); }
+.hareketli .iz svg { opacity: 0; scale: 1.5; transition: opacity .2s, scale .25s cubic-bezier(.3, 1.6, .5, 1); }
+.hareketli .iz svg.basildi { opacity: 1; scale: 1; }
+.hareketli .komutlar:not(.gorundu) dt { clip-path: inset(0 100% 0 0); }
+.hareketli .komutlar.gorundu dt { animation: yaz .5s steps(24) backwards; }
+.hareketli .komutlar.gorundu div:nth-child(2) dt { animation-delay: .3s; }
+.hareketli .komutlar.gorundu div:nth-child(3) dt { animation-delay: .6s; }
+.hareketli .komutlar.gorundu div:nth-child(4) dt { animation-delay: .9s; }
+.hareketli .komutlar.gorundu div:nth-child(5) dt { animation-delay: 1.2s; }
+.hareketli .komutlar.gorundu div:nth-child(6) dt { animation-delay: 1.5s; }
+
 @media (max-width: 52rem) {
   .giris, .magaza, .iki, .paketler { grid-template-columns: minmax(0, 1fr); }
   .giris { padding-bottom: 2.5rem; }
   .ogeler { max-height: 17rem; }
+  .ust { position: relative; }
+  #hareket { position: absolute; right: 0; top: 1rem; }
   .plan { margin-top: 5.5rem; }
   .tilki { width: 120px; height: 120px; top: -91px; }
   .uc { min-height: 0; }
   .uc dl div { grid-template-columns: 1fr; margin-bottom: .4rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html:not(.hareketli) { scroll-behavior: auto; }

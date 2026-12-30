@@ -24,6 +24,10 @@ const DAGITIMLAR = { debian: ["Debian", "apt"], ubuntu: ["Ubuntu", "apt"], fedor
 /** The program tries the methods in this order. */
 const YONTEMLER = ["apt", "dnf", "pacman", "flatpak", "cargo", "npm", "pipx"];
 
+/** The fox behind the terminal shows how the plan goes; stil.css holds the poses. */
+const tilki = (hal) => al("tilki").setAttribute("data-hal", hal);
+let kurulum = 0;
+
 let secili = KATALOG.find((oge) => oge.id === "ripgrep") ?? KATALOG[0];
 
 function yontem(oge) {
@@ -96,11 +100,13 @@ function plan(oge) {
 }
 
 function planiCiz() {
+  clearTimeout(kurulum);
   const istem = yap("p", "", yap("span", "istem", "$ "), `foxcenter kur ${secili.id}`);
   const tarif = plan(secili);
   if (!tarif) {
     al("uc").replaceChildren(istem, yap("p", "", `${secili.id}, ${DAGITIMLAR[al("dagitim").value][0]} için katalogda yok. Listeden başka bir öğe seçin.`));
     al("yanit").replaceChildren();
+    tilki("saklandi");
     return;
   }
   const satir = (ad, deger) => yap("div", "", yap("dt", "", ad), yap("dd", "", deger));
@@ -113,9 +119,12 @@ function planiCiz() {
       satir("Yetki", tarif.sudo ? "yönetici (sudo), ayrıca sorulur" : "normal kullanıcı"),
       ...(tarif.not ? [satir("Not", tarif.not)] : [])),
   );
+  tilki("bekliyor");
   sor(tarif.komutlar.length > 1 ? "Bu komutlar sırayla çalıştırılsın mı?" : "Bu komut çalıştırılsın mı?", () => {
-    if (tarif.sudo) sor("Bu adım yönetici yetkisi ister. sudo kullanılsın mı?", bitir);
-    else bitir();
+    if (tarif.sudo) {
+      tilki("dikkat");
+      sor("Bu adım yönetici yetkisi ister. sudo kullanılsın mı?", calistir);
+    } else calistir();
   });
 }
 
@@ -126,18 +135,33 @@ function sor(soru, evet) {
     satir.append(yap("strong", "", yanit));
     al("yanit").replaceChildren();
     sonra();
-    al("yanit").querySelector("button")?.focus({ preventScroll: true });
+    (al("yanit").querySelector("button") ?? al("uc")).focus({ preventScroll: true });
   };
   al("yanit").replaceChildren(
     dugme("e, onayla", "evet", yanitla("e", evet)),
     dugme("H, vazgeç", "", yanitla("H", () => {
       al("uc").append(yap("p", "", "Onay verilmedi, hiçbir şey yapılmadı."));
+      tilki("saklandi");
       basaDon();
     })),
   );
 }
 
+/** With movement on, a short bar stands for the installation. */
+function calistir() {
+  if (!document.documentElement.classList.contains("hareketli")) return bitir();
+  const cubuk = yap("p", "cubuk");
+  cubuk.setAttribute("aria-hidden", "true");
+  al("uc").append(cubuk);
+  kurulum = setTimeout(() => {
+    const odakta = document.activeElement === al("uc");
+    bitir();
+    if (odakta) al("yanit").querySelector("button").focus({ preventScroll: true });
+  }, 1100);
+}
+
 function bitir() {
+  tilki("sevindi");
   al("uc").append(
     yap("p", "iyi", `${secili.id} kuruldu.`),
     ...(plan(secili)?.program ? [yap("p", "", `Çalıştırmak için: ${plan(secili).program}`)] : []),

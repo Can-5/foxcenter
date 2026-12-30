@@ -19,6 +19,7 @@
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
+<canvas class="kar kar-ust" aria-hidden="true"></canvas>
 <header class="ust sar">
   <a class="marka" href="./"><img src="tilki.svg" alt="" width="36" height="36">FoxCenter</a>
   <nav aria-label="Sayfa">
@@ -26,6 +27,7 @@
     <a href="#guvenlik">Güvenlik</a>
     <a href="#indir">İndir</a>
     <a href="https://github.com/Can-5/foxcenter">GitHub</a>
+    <button type="button" id="hareket" hidden>Hareketi durdur</button>
   </nav>
 </header>
 
@@ -51,7 +53,16 @@
       <ul class="ogeler" id="ogeler"></ul>
     </div>
     <div class="plan">
-      <img class="tilki" src="tilki.svg" alt="" width="148" height="148">
+      <svg class="tilki" id="tilki" viewBox="0 0 128 128" width="148" height="148" aria-hidden="true">
+        <g class="govde">
+          <path class="kulak sol" fill="#c9430a" d="M14 12 50 38 26 66Z"/>
+          <path class="kulak sag" fill="#c9430a" d="M114 12 78 38l24 28Z"/>
+          <path fill="#f26a1b" d="M50 38h28l24 28-38 50L26 66Z"/>
+          <path fill="#fff3e6" d="m26 66 24 4 14 46ZM102 66l-24 4-14 46Z"/>
+          <g class="gozler" fill="#1c2540"><path class="goz" d="m44 58 10 6-9 3Z"/><path class="goz" d="m84 58-10 6 9 3Z"/></g>
+          <path fill="#1c2540" d="M56 104h16l-8 12Z"/>
+        </g>
+      </svg>
       <div class="uc" id="uc" tabindex="-1" aria-live="polite"></div>
       <div class="yanit" id="yanit"></div>
       <p class="uyari">Bu bir gösterim. Bilgisayarınızda hiçbir şey çalışmaz.</p>
@@ -77,6 +88,7 @@
   </section>
 
   <section class="guvenlik" id="guvenlik">
+    <div class="iz sar" id="iz" aria-hidden="true"></div>
     <div class="sar iki">
       <div>
         <h2>Bir mağaza, bilgisayarınızda komut çalıştırır. Bu yüzden her adımı siz onaylarsınız.</h2>
@@ -111,6 +123,7 @@
   </section>
 
   <section class="indir" id="indir">
+    <canvas class="kar" aria-hidden="true"></canvas>
     <div class="sar">
       <h2>FoxCenter 0.3.0 sürümünü indirin</h2>
       <p>64 bit Intel ve AMD işlemciler içindir. Pencereli paket terminal sürümünden ayrıdır; ikisi birlikte kurulabilir ve aynı kaydı kullanır.</p>
@@ -150,6 +163,7 @@
   <p><a href="https://github.com/Can-5/foxcenter">Kaynak kodu</a> <a href="https://github.com/Can-5/foxcenter/issues">Hata bildir</a></p>
 </footer>
 <script src="katalog.js"></script>
+<script src="hareket.js"></script>
 <script src="magaza.js"></script>
 </body>
 </html>

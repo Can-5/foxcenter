@@ -18,7 +18,7 @@
 | `cli/args.rs`, `app.rs`, `ui.rs` | Arguments, commands and menu, terminal |
 | `gui/window.rs`, `sheet.rs` | Pages, and the dialog that every change goes through |
 | `gui/work.rs`, `look.rs`, `settings.rs` | Core calls away from the window's thread, themes, preferences |
-| `docs/` | The website, served by GitHub Pages. `katalog.js` comes from `tools/site.sh`, `katalog.json` from `tools/sign.sh` |
+| `docs/` | The website, served by GitHub Pages. `katalog.js` comes from `tools/site.sh`, `katalog.json` from `tools/sign.sh`. `hareket.js` only adds movement; the page is complete without it |
 
 ## Decisions
 

@@ -11,7 +11,7 @@ const fs = require("fs"), vm = require("vm");
 const element = { addEventListener() {}, append() {}, replaceChildren() {}, querySelectorAll: () => [], querySelector: () => null, setAttribute() {}, classList: {} };
 const known = {};
 const page = {
-  Option: class {}, setTimeout() {}, console,
+  Option: class {}, setTimeout() {}, clearTimeout() {}, console,
   document: { getElementById: (id) => (known[id] ??= { ...element, value: "" }), createElement: () => ({ ...element }), querySelectorAll: () => [] },
 };
 vm.createContext(page);
