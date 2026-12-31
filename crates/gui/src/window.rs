@@ -62,7 +62,7 @@ impl Window {
         let side_view = adw::ToolbarView::new();
         side_view.add_top_bar(
             &adw::HeaderBar::builder()
-                .title_widget(&adw::WindowTitle::new("FoxCenter", &place.distro.name))
+                .title_widget(&adw::WindowTitle::new(crate::NAME, &place.distro.name))
                 .build(),
         );
         side_view.set_content(Some(&gtk::ScrolledWindow::builder().child(&sidebar).build()));
@@ -97,14 +97,14 @@ impl Window {
         let content = adw::NavigationPage::new(&view, "Tümü");
 
         let split = adw::NavigationSplitView::builder()
-            .sidebar(&adw::NavigationPage::new(&side_view, "FoxCenter"))
+            .sidebar(&adw::NavigationPage::new(&side_view, crate::NAME))
             .content(&content)
             .min_sidebar_width(220.0)
             .max_sidebar_width(280.0)
             .build();
         let window = adw::ApplicationWindow::builder()
             .application(app)
-            .title("FoxCenter")
+            .title(crate::NAME)
             .icon_name(crate::ID)
             .default_width(1000)
             .default_height(700)
@@ -577,7 +577,7 @@ impl Window {
             return self.empty(
                 "view-list-symbolic",
                 "Henüz bir şey yapılmadı",
-                "FoxCenter ile kurduklarınız burada listelenir ve buradan geri alınır.",
+                "Bu mağazadan kurduklarınız burada listelenir ve buradan geri alınır.",
             );
         }
         let list = boxed_list();
@@ -882,7 +882,7 @@ impl Window {
 
     fn about(&self) {
         adw::AboutDialog::builder()
-            .application_name("FoxCenter")
+            .application_name(crate::NAME)
             .application_icon(crate::ID)
             .version(env!("CARGO_PKG_VERSION"))
             .comments("Linux için uygulama mağazası. Her komutu önce gösterir, onayınızı ister ve yaptığını geri alır.")
@@ -1024,7 +1024,7 @@ fn main_menu() -> gtk::MenuButton {
     let menu = gio::Menu::new();
     menu.append(Some("Kataloğu güncelle"), Some("win.guncelle"));
     menu.append(Some("Tercihler"), Some("win.tercihler"));
-    menu.append(Some("FoxCenter hakkında"), Some("win.hakkinda"));
+    menu.append(Some(&format!("{} hakkında", crate::NAME)), Some("win.hakkinda"));
     gtk::MenuButton::builder()
         .icon_name("open-menu-symbolic")
         .tooltip_text("Ana menü")

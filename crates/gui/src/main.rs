@@ -10,6 +10,11 @@ use adw::prelude::*;
 use gtk::{gio, glib};
 
 pub const ID: &str = "io.github.can5.foxcenter";
+/// A distribution can ship the window under its own name, set while building.
+pub const NAME: &str = match option_env!("FOXCENTER_NAME") {
+    Some(name) => name,
+    None => "FoxCenter",
+};
 
 fn main() -> glib::ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
